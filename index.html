@@ -230,6 +230,45 @@ h1,h2,h3,p{margin:0}
 .backup-btns{display:flex;gap:8px;margin-top:13px}
 .backup-btns .btn{flex:1}
 
+/* ---------- 상단 모드 전환 (호별 필사 / 핵심 구절) ---------- */
+.mode-switch{display:flex;gap:6px;background:var(--cream-deep);border-radius:999px;padding:5px;margin:2px 2px 14px}
+.mode-switch button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:999px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-soft);white-space:nowrap;transition:background .2s ease,color .2s ease}
+.mode-switch button[aria-selected="true"]{background:var(--paper);color:var(--sky-ink);box-shadow:0 4px 12px rgba(130,105,70,.10)}
+.app.hl-mode{padding-bottom:calc(46px + var(--safe-b))}
+
+/* ---------- 핵심 구절 ---------- */
+.hl-head{background:linear-gradient(145deg,#E7F1FC 0%,#D8E8FA 55%,#F6EFDF 130%);border-radius:var(--r-xl);padding:18px 18px 16px;margin-bottom:12px}
+.hl-head-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hl-head h2{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.hl-count{font-family:var(--hand);font-size:12px;color:var(--sky-ink);font-weight:700;white-space:nowrap}
+.hl-intro{font-family:var(--hand);font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-top:6px}
+.hl-head .bar{margin-top:12px;background:rgba(255,255,255,.7)}
+.hl-filters{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hl-filters::-webkit-scrollbar{display:none}
+.hl-filter{flex:0 0 auto;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;background:var(--cream-deep);color:var(--ink-soft);white-space:nowrap}
+.hl-filter[aria-selected="true"]{background:var(--sky-deep);color:#fff}
+.hl-filter small{font-family:var(--hand);font-size:10.5px;font-weight:600;opacity:.8;margin-left:3px}
+.hl-card{position:relative;border-radius:var(--r-xl);padding:16px 16px 14px;margin-bottom:12px;background:var(--paper);box-shadow:0 6px 20px rgba(130,105,70,.06);overflow:hidden}
+.hl-card[data-pal="0"]{--hl-ink:#4C76A8;--hl-chip:#E3EFFC;--hl-soft:#F2F8FE}
+.hl-card[data-pal="1"]{--hl-ink:#96743E;--hl-chip:#FBEFD6;--hl-soft:#FDF7EA}
+.hl-card[data-pal="2"]{--hl-ink:#A6655C;--hl-chip:#FAE3DE;--hl-soft:#FDF3F0}
+.hl-card[data-pal="3"]{--hl-ink:#4F7C61;--hl-chip:#E2F0E6;--hl-soft:#F2FAF5}
+.hl-top{display:flex;align-items:flex-start;gap:8px}
+.hl-issue{flex:0 0 auto;background:var(--hl-chip);color:var(--hl-ink);font-weight:800;font-size:11.5px;border-radius:999px;padding:5px 10px;line-height:1.2;margin-top:1px}
+.hl-topic{flex:1;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.hl-done-tag{display:none;flex:0 0 auto;background:var(--sky-soft);color:var(--sky-ink);font-size:10.5px;font-weight:800;border-radius:999px;padding:5px 9px;line-height:1.2;margin-top:1px}
+.hl-card.done .hl-done-tag{display:inline-flex}
+.hl-quote{margin:11px 0 0;background:var(--hl-soft);border-radius:var(--r-lg);padding:13px 15px 14px;font-family:var(--serif);font-size:16px;line-height:1.9;color:#3F372F;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.hl-quote::before{content:"“";display:block;font-family:var(--serif);font-size:26px;line-height:.9;color:var(--hl-ink);opacity:.55;margin-bottom:4px}
+.hl-meta{margin-top:10px;font-size:11.5px;color:var(--ink-soft);line-height:1.55}
+.hl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+.hl-done-btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;background:var(--cream-deep);color:var(--ink-soft)}
+.hl-done-btn .hl-box{width:19px;height:19px;border-radius:7px;background:#fff;box-shadow:0 0 0 1.5px rgba(120,105,85,.18) inset;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:transparent;line-height:1}
+.hl-done-btn[aria-pressed="true"]{background:var(--sky-deep);color:#fff}
+.hl-done-btn[aria-pressed="true"] .hl-box{background:#fff;color:var(--sky-ink);box-shadow:none}
+.hl-date{font-family:var(--hand);font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.hl-empty{background:var(--paper);border-radius:var(--r-xl);padding:26px 20px;text-align:center;font-family:var(--hand);font-size:14px;color:var(--ink-soft);line-height:1.7}
+
 /* ---------- tabbar ---------- */
 .tabbar{
   position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));
@@ -283,6 +322,11 @@ h1,h2,h3,p{margin:0}
     <div class="today-date" id="todayDate"></div>
   </header>
 
+  <div class="mode-switch" role="tablist" aria-label="보기 전환">
+    <button type="button" id="modeBtnBooks" role="tab" aria-selected="true">📚 호별 필사</button>
+    <button type="button" id="modeBtnHighlights" role="tab" aria-selected="false">✨ 핵심 구절</button>
+  </div>
+
   <main>
     <!-- 오늘의 필사 -->
     <section id="tab-today" aria-label="오늘의 필사">
@@ -300,6 +344,17 @@ h1,h2,h3,p{margin:0}
     <!-- 필사 기록 -->
     <section id="tab-record" class="hidden" aria-label="필사 기록">
       <div id="recordRoot"></div>
+    </section>
+
+    <!-- 핵심 구절 -->
+    <section id="tab-highlights" class="hidden" aria-label="핵심 구절">
+      <div class="hl-head">
+        <div class="hl-head-top"><h2>✨ 핵심 구절</h2><span class="hl-count" id="hlCount"></span></div>
+        <p class="hl-intro">1~15호 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회를 압축한 문단만 호마다 네 개씩 골라 모았어요. 공책에 옮겨 적은 구절은 아래에서 체크해 두세요.</p>
+        <div class="bar"><i id="hlBar" style="width:0%"></i></div>
+      </div>
+      <div class="hl-filters" id="hlFilters" role="tablist" aria-label="호별 필터"></div>
+      <div id="hlRoot"></div>
     </section>
   </main>
 </div>
@@ -340,6 +395,7 @@ h1,h2,h3,p{margin:0}
    저장소 — 키는 버전이 올라가도 절대 바꾸지 않는다.
    ============================================================ */
 var STORE_KEY = 'affirmation_critique_transcribe_v1';
+var HL_KEY = 'affirmation_critique_highlights_v1';
 var ISSUE_PALETTE = 4;
 
 function normalizeState(s){
@@ -387,6 +443,12 @@ var currentDayCtx = null;
 var openIssues = {};
 var openArticles = {};
 var activeTab = 'today';
+var activeMode = 'books'; // 'books' = 📚 호별 필사 / 'highlights' = ✨ 핵심 구절
+var hlAll = null;
+var hlById = {};
+var hlFilter = 'all';
+var hlLoadPromise = null;
+var hlState = loadHlState();
 
 function loadCatalog(){
   return fetch('data/catalog.json', { cache: 'no-store' })
@@ -494,15 +556,38 @@ function distinctDays(){
    ============================================================ */
 function switchTab(name){
   activeTab = name;
+  var books = (activeMode === 'books');
   ['today', 'shelf', 'record'].forEach(function(t){
-    document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+    document.getElementById('tab-' + t).classList.toggle('hidden', !books || t !== name);
   });
   document.getElementById('tabBtnToday').setAttribute('aria-selected', String(name === 'today'));
   document.getElementById('tabBtnShelf').setAttribute('aria-selected', String(name === 'shelf'));
   document.getElementById('tabBtnRecord').setAttribute('aria-selected', String(name === 'record'));
+  if (!books) return;
   if (name === 'today') renderToday();
   if (name === 'shelf') renderShelf();
   if (name === 'record') renderRecord();
+}
+
+function setMode(mode){
+  activeMode = (mode === 'highlights') ? 'highlights' : 'books';
+  var books = (activeMode === 'books');
+  document.getElementById('modeBtnBooks').setAttribute('aria-selected', String(books));
+  document.getElementById('modeBtnHighlights').setAttribute('aria-selected', String(!books));
+  var tb = document.querySelector('.tabbar');
+  if (tb) tb.classList.toggle('hidden', !books);
+  var appEl = document.querySelector('.app');
+  if (appEl) appEl.classList.toggle('hl-mode', !books);
+  document.getElementById('tab-highlights').classList.toggle('hidden', books);
+  if (books) {
+    switchTab(activeTab);
+  } else {
+    ['today', 'shelf', 'record'].forEach(function(t){
+      document.getElementById('tab-' + t).classList.add('hidden');
+    });
+    renderHighlights();
+  }
+  window.scrollTo(0, 0);
 }
 
 /* ============================================================
@@ -845,6 +930,145 @@ function renderShelf(){
 }
 
 /* ============================================================
+   핵심 구절 (✨ 핵심 구절 탭)
+   ============================================================ */
+function loadHlState(){
+  try {
+    var raw = localStorage.getItem(HL_KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object' && o.done && typeof o.done === 'object' && !Array.isArray(o.done)) {
+        return { version: 1, done: o.done };
+      }
+    }
+  } catch (e) {}
+  return { version: 1, done: {} };
+}
+function saveHlState(){
+  try { localStorage.setItem(HL_KEY, JSON.stringify(hlState)); }
+  catch (e) { toast('이 기기의 저장 공간이 부족해요'); }
+}
+function ensureHighlights(){
+  if (hlAll) return Promise.resolve(hlAll);
+  if (!hlLoadPromise) {
+    hlLoadPromise = fetch('data/highlights.json', { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('highlights ' + r.status); return r.json(); })
+      .then(function(d){
+        hlAll = (d && d.highlights) || [];
+        hlById = {};
+        hlAll.forEach(function(h){ hlById[h.id] = h; });
+        return hlAll;
+      })
+      .catch(function(err){ hlLoadPromise = null; throw err; });
+  }
+  return hlLoadPromise;
+}
+function hlIsDone(id){ return !!(hlState.done[id] && hlState.done[id].done); }
+function hlDoneCount(){
+  var n = 0;
+  if (hlAll) hlAll.forEach(function(h){ if (hlIsDone(h.id)) n++; });
+  return n;
+}
+function updateHlProgress(){
+  var total = hlAll ? hlAll.length : 0;
+  var done = hlDoneCount();
+  var el = document.getElementById('hlCount');
+  if (el) el.textContent = '필사 완료 ' + done + ' / ' + total;
+  var bar = document.getElementById('hlBar');
+  if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+}
+function hlCardHTML(h){
+  var pal = (Number(h.issue) - 1) % ISSUE_PALETTE;
+  var d = hlState.done[h.id];
+  var isDone = !!(d && d.done);
+  return '<article class="hl-card' + (isDone ? ' done' : '') + '" data-hl-id="' + esc(h.id) + '" data-hl-issue="' + esc(h.issue) + '" data-pal="' + pal + '">'
+    + '<div class="hl-top"><span class="hl-issue">' + esc(h.issue) + '호</span><span class="hl-topic">' + esc(h.topic) + '</span><span class="hl-done-tag">✓ 필사 완료</span></div>'
+    + '<blockquote class="hl-quote">' + esc(h.text) + '</blockquote>'
+    + '<div class="hl-meta">' + esc(h.issueTitle || '') + ' · ' + dispTitle(h.articleTitle || '') + (h.author ? ' · ' + esc(h.author) : '') + '</div>'
+    + '<div class="hl-foot"><button type="button" class="hl-done-btn" data-hl-toggle="' + esc(h.id) + '" aria-pressed="' + isDone + '"><span class="hl-box">✓</span><span>공책 필사 완료</span></button>'
+    + (isDone && d.date ? '<span class="hl-date">' + esc(prettyDate(d.date)) + ' 완료</span>' : '')
+    + '</div></article>';
+}
+function toggleHlDone(id){
+  var h = hlById[id];
+  if (!h) return;
+  var prev = hlState.done[id];
+  if (prev && prev.done) {
+    delete hlState.done[id];
+    saveHlState();
+    toast('핵심 구절 필사 완료를 취소했어요');
+  } else {
+    var now = new Date();
+    hlState.done[id] = {
+      done: true,
+      method: 'notebook',
+      doneAt: now.toISOString(),
+      date: dateStr(now),
+      issue: h.issue,
+      topic: h.topic,
+      articleTitle: h.articleTitle
+    };
+    saveHlState();
+    toast('공책 필사 완료! ✨');
+  }
+  var card = document.querySelector('.hl-card[data-hl-id="' + id + '"]');
+  if (card) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = hlCardHTML(h);
+    card.parentNode.replaceChild(tmp.firstChild, card);
+    var btn = document.querySelector('.hl-card[data-hl-id="' + id + '"] [data-hl-toggle]');
+    if (btn) btn.onclick = function(){ toggleHlDone(id); };
+  }
+  updateHlProgress();
+}
+function renderHlFilters(){
+  var wrap = document.getElementById('hlFilters');
+  if (!wrap) return;
+  var counts = {};
+  hlAll.forEach(function(h){ counts[h.issue] = (counts[h.issue] || 0) + 1; });
+  var nos = Object.keys(counts).map(Number).sort(function(a, b){ return a - b; });
+  var html = '<button type="button" class="hl-filter" role="tab" data-hl-filter="all" aria-selected="' + (hlFilter === 'all') + '">전체<small>' + hlAll.length + '</small></button>';
+  nos.forEach(function(no){
+    html += '<button type="button" class="hl-filter" role="tab" data-hl-filter="' + no + '" aria-selected="' + (String(hlFilter) === String(no)) + '">' + no + '호<small>' + counts[no] + '</small></button>';
+  });
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('[data-hl-filter]').forEach(function(btn){
+    btn.onclick = function(){
+      hlFilter = btn.getAttribute('data-hl-filter');
+      renderHighlights();
+    };
+  });
+}
+function renderHighlights(){
+  var root = document.getElementById('hlRoot');
+  if (!root) return;
+  if (!hlAll) {
+    root.innerHTML = '<div class="loading"><div class="dots"><i></i><i></i><i></i></div><span>핵심 구절을 모으는 중…</span></div>';
+    updateHlProgress();
+    ensureHighlights().then(function(){ renderHighlights(); }).catch(function(){
+      root.innerHTML = '<div class="error-box">핵심 구절을 불러오지 못했어요.<br>잠시 뒤 다시 해볼게요.<button type="button" class="btn soft" id="retryHl">다시 불러오기</button></div>';
+      var b = document.getElementById('retryHl');
+      if (b) b.onclick = function(){ hlAll = null; renderHighlights(); };
+    });
+    return;
+  }
+  renderHlFilters();
+  var list = hlAll.filter(function(h){ return hlFilter === 'all' || Number(h.issue) === Number(hlFilter); });
+  if (!list.length) {
+    root.innerHTML = '<div class="hl-empty">이 호의 핵심 구절이 아직 없어요.</div>';
+    updateHlProgress();
+    return;
+  }
+  var html = '';
+  list.forEach(function(h){ html += hlCardHTML(h); });
+  root.innerHTML = html;
+  root.querySelectorAll('[data-hl-toggle]').forEach(function(btn){
+    btn.onclick = function(){ toggleHlDone(btn.getAttribute('data-hl-toggle')); };
+  });
+  updateHlProgress();
+}
+
+/* ============================================================
    필사 기록
    ============================================================ */
 function renderRecord(){
@@ -956,6 +1180,8 @@ function boot(){
   document.getElementById('tabBtnToday').onclick = function(){ switchTab('today'); };
   document.getElementById('tabBtnShelf').onclick = function(){ switchTab('shelf'); };
   document.getElementById('tabBtnRecord').onclick = function(){ switchTab('record'); };
+  document.getElementById('modeBtnBooks').onclick = function(){ if (activeMode !== 'books') setMode('books'); };
+  document.getElementById('modeBtnHighlights').onclick = function(){ if (activeMode !== 'highlights') setMode('highlights'); };
 
   loadCatalog().then(function(){
     renderToday();

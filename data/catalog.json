@@ -1,7 +1,7 @@
 {
  "app": "확증과 비평 필사",
  "series": "확증과 비평",
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "issues": [
   {
    "no": 1,
@@ -65,6 +65,78 @@
    "articleCount": 8,
    "dayCount": 120,
    "chars": 122044
+  },
+  {
+   "no": 8,
+   "file": "data/issue_08.json",
+   "title": "신화(神化)",
+   "date": "2020년 봄",
+   "articleCount": 6,
+   "dayCount": 117,
+   "chars": 115732
+  },
+  {
+   "no": 9,
+   "file": "data/issue_09.json",
+   "title": "신화(2)",
+   "date": "2020년 가을",
+   "articleCount": 7,
+   "dayCount": 100,
+   "chars": 100910
+  },
+  {
+   "no": 10,
+   "file": "data/issue_10.json",
+   "title": "모든 것을 포함하신 그리스도",
+   "date": "2021년 봄",
+   "articleCount": 7,
+   "dayCount": 112,
+   "chars": 108940
+  },
+  {
+   "no": 11,
+   "file": "data/issue_11.json",
+   "title": "모든 것을 포함하신 그리스도께서 거치신 과정들",
+   "date": "2021년 가을",
+   "articleCount": 8,
+   "dayCount": 107,
+   "chars": 96854
+  },
+  {
+   "no": 12,
+   "file": "data/issue_12.json",
+   "title": "공기 같은 영이신 그리스도",
+   "date": "2022년 봄",
+   "articleCount": 7,
+   "dayCount": 117,
+   "chars": 109922
+  },
+  {
+   "no": 13,
+   "file": "data/issue_13.json",
+   "title": "공기 같은 영이신 그리스도를 체험함",
+   "date": "2022년 가을",
+   "articleCount": 9,
+   "dayCount": 127,
+   "chars": 121572
+  },
+  {
+   "no": 14,
+   "file": "data/issue_14.json",
+   "title": "그리스도의 충만한 사역",
+   "date": "2023년 봄",
+   "articleCount": 10,
+   "dayCount": 121,
+   "chars": 117688
+  },
+  {
+   "no": 15,
+   "file": "data/issue_15.json",
+   "title": "단체적인 그리스도",
+   "date": "2023년 가을",
+   "articleCount": 8,
+   "dayCount": 100,
+   "chars": 97115
   }
  ]
 }
