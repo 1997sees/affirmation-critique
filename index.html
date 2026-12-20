@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>확증과 비평 · 하루하루 필사</title>
-<meta name="description" content="「확증과 비평」을 하루 한 조각씩 천천히 손으로 필사하는 노트">
+<meta name="description" content="「확증과 비평」을 하루 한 조각씩 천천히 공책에 옮겨 적는 필사 노트">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="확증과 비평">
@@ -88,6 +88,7 @@ h1,h2,h3,p{margin:0}
 .btn.soft{background:var(--sky-soft);color:var(--sky-ink)}
 .btn.small{padding:11px 14px;border-radius:16px;font-size:13.5px;width:auto}
 .btn:disabled{opacity:.45}
+.btn .ico{width:20px;height:20px;flex:0 0 auto}
 .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:20px 4px 10px}
 .section-title h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
 .section-title span{font-family:var(--hand);font-size:12px;color:var(--muted)}
@@ -107,14 +108,14 @@ h1,h2,h3,p{margin:0}
 .ctx-nav button{flex:1;background:rgba(255,255,255,.78);border-radius:14px;padding:9px 6px;font-size:12.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
 .ctx-nav button:disabled{opacity:.4}
 
-.paper{margin-top:14px;background:var(--paper);border-radius:var(--r-xl);padding:18px 18px 20px;box-shadow:0 8px 24px rgba(130,105,70,.07)}
-.paper-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.paper{margin-top:14px;background:var(--paper);border-radius:var(--r-xl);padding:20px 18px 22px;box-shadow:0 8px 24px rgba(130,105,70,.07)}
+.paper-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .paper-head .label{font-family:var(--hand);font-size:12.5px;color:var(--sky-ink);letter-spacing:.04em}
 .fs-ctrl{display:flex;align-items:center;gap:6px}
 .fs-ctrl button{width:36px;height:32px;border-radius:12px;background:var(--cream-deep);color:var(--ink-soft);font-weight:800;display:flex;align-items:center;justify-content:center}
 .fs-ctrl .a-s{font-size:12px}
 .fs-ctrl .a-l{font-size:17px}
-.orig-text{font-family:var(--serif);font-size:18px;line-height:1.95;color:#3F372F;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere}
+.orig-text{font-family:var(--serif);font-size:18px;line-height:2;color:#3F372F;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere}
 .blk{margin:0 0 1.05em}
 .blk:last-child{margin-bottom:0}
 .blk-h{font-family:var(--hand);font-size:1.02em;font-weight:400;color:var(--sky-ink);margin:1.35em 0 .7em;line-height:1.55;padding-left:12px;position:relative;letter-spacing:-.01em}
@@ -140,40 +141,28 @@ h1,h2,h3,p{margin:0}
 .refs-list h4{font-family:var(--hand);font-weight:400;font-size:12px;color:var(--sky-ink);margin:10px 0 4px}
 .refs-list p{margin:0 0 5px}
 
-.write-card{margin-top:14px;background:var(--paper);border-radius:var(--r-xl);padding:16px;box-shadow:0 8px 24px rgba(130,105,70,.07)}
-.write-label{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
-.write-label .label{font-family:var(--hand);font-size:12.5px;color:var(--sky-ink);letter-spacing:.04em}
-.write-label .hint{font-size:11px;color:var(--muted)}
-textarea#typed{
-  width:100%;min-height:150px;resize:vertical;border:0;outline:0;
-  background:var(--cream);border-radius:var(--r-md);padding:14px 15px;
-  font-family:var(--serif);font-size:16.5px;line-height:1.9;color:var(--ink);
-  display:block;
-}
-textarea#typed::placeholder{color:var(--muted);font-family:var(--hand);font-size:14px}
-.meter{margin:12px 2px 4px}
-.meter-stats{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--ink-soft)}
-.meter-stats b{font-size:13px;color:var(--sky-ink);font-weight:800}
-.meter-stats .wrong{color:#C9736B;font-weight:700}
-.memo-input{width:100%;border:0;outline:0;background:var(--sky-soft-2);border-radius:16px;padding:12px 14px;font-family:var(--hand);font-size:14.5px;color:var(--ink);margin-top:12px}
-.memo-input::placeholder{color:var(--muted)}
-.write-card .btn{margin-top:10px}
-.write-card .btn.primary{margin-top:14px}
+/* ---------- 공책 필사 완료 ---------- */
+.finish-card{margin-top:14px;background:var(--paper);border-radius:var(--r-xl);padding:22px 18px 18px;box-shadow:0 8px 24px rgba(130,105,70,.07);text-align:center}
+.finish-ico{width:56px;height:56px;border-radius:20px;background:var(--sky-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.finish-ico svg{width:31px;height:31px}
+.finish-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.finish-sub{font-family:var(--hand);font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-top:5px}
+.finish-card .btn{margin-top:15px}
 
-.done-card{margin-top:14px;background:linear-gradient(160deg,#E7F1FC,#F4F8FD 60%,#FBF3E3);border-radius:var(--r-xl);padding:20px 18px 18px}
+.done-card{margin-top:14px;background:linear-gradient(160deg,#E7F1FC,#F4F8FD 60%,#FBF3E3);border-radius:var(--r-xl);padding:18px 18px 18px}
+.done-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .done-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--sky-ink);font-weight:800;font-size:13px;padding:7px 13px;border-radius:999px}
 .done-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--sky-deep)}
+.done-day{font-family:var(--hand);font-size:12px;color:var(--ink-soft)}
 .done-meta{font-family:var(--hand);font-size:12.5px;color:var(--ink-soft);margin-top:10px}
-.done-memo{margin-top:12px;background:rgba(255,255,255,.72);border-radius:var(--r-md);padding:13px 15px;font-family:var(--hand);font-size:14.5px;line-height:1.7;color:#4A5F79;white-space:pre-wrap}
-.done-memo.empty{color:var(--muted)}
-.done-typed{margin-top:12px;background:rgba(255,255,255,.72);border-radius:var(--r-md);padding:0 14px}
-.done-typed summary{list-style:none;cursor:pointer;padding:12px 0;font-family:var(--hand);font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between}
-.done-typed summary::-webkit-details-marker{display:none}
-.done-typed summary::after{content:"보기";color:var(--muted);font-size:11px}
-.done-typed[open] summary::after{content:"접기"}
-.done-typed pre{white-space:pre-wrap;font-family:var(--serif);font-size:14.5px;line-height:1.85;margin:0;padding:0 0 14px;color:var(--ink)}
+.done-stats{display:flex;gap:8px;margin-top:12px}
+.done-stats span{flex:1;background:rgba(255,255,255,.72);border-radius:14px;padding:10px 6px;font-size:11px;color:var(--ink-soft);text-align:center;line-height:1.3}
+.done-stats b{display:block;font-size:16px;font-weight:800;color:var(--ink);margin-top:2px}
+.done-memo{margin-top:12px;background:rgba(255,255,255,.72);border-radius:var(--r-md);padding:13px 15px;font-family:var(--hand);font-size:14.5px;line-height:1.7;color:#4A5F79;white-space:pre-wrap;text-align:left}
 .done-actions{display:flex;gap:8px;margin-top:14px}
 .done-actions .btn{margin-top:0}
+.done-actions .btn.primary{flex:1.4}
+.done-actions .btn.ghost{flex:1}
 
 /* ---------- shelf ---------- */
 .shelf-intro{font-family:var(--hand);font-size:13px;color:var(--ink-soft);margin:0 4px 12px;line-height:1.65}
@@ -232,8 +221,6 @@ textarea#typed::placeholder{color:var(--muted);font-family:var(--hand);font-size
 .rec-title small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:5px}
 .rec-memo{margin-top:8px;font-family:var(--hand);font-size:13.5px;line-height:1.65;color:#4A5F79;background:var(--sky-soft-2);border-radius:14px;padding:10px 12px;white-space:pre-wrap}
 .rec-foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:11.5px;color:var(--muted)}
-.link-btn{color:var(--sky-ink);font-weight:700;font-size:12px;background:var(--sky-soft);border-radius:999px;padding:6px 11px}
-.rec-typed{white-space:pre-wrap;font-family:var(--serif);font-size:13.5px;line-height:1.85;margin:10px 0 0;padding:11px 12px;background:var(--cream);border-radius:14px;color:var(--ink);max-height:260px;overflow:auto}
 .empty-box{background:var(--paper);border-radius:var(--r-xl);padding:26px 20px;text-align:center;box-shadow:0 8px 24px rgba(130,105,70,.06)}
 .empty-box .big{font-family:var(--hand);font-size:15px;color:var(--ink-soft);line-height:1.7}
 .empty-box .btn{margin-top:14px}
@@ -396,11 +383,9 @@ var catalogFiles = {};
 var issueCache = {};
 var issuePromises = {};
 var todayToken = 0;
-var editingKey = null;
 var currentDayCtx = null;
 var openIssues = {};
 var openArticles = {};
-var shelfRendered = false;
 var activeTab = 'today';
 
 function loadCatalog(){
@@ -484,6 +469,11 @@ function articleDoneCount(issueNo, articleId){
 function issueDoneCount(issueNo){
   return countDone(function(it){ return Number(it.issueNo) === Number(issueNo); });
 }
+function totalDoneChars(){
+  var n = 0;
+  doneItems().forEach(function(it){ n += Number(it.chars) || 0; });
+  return n;
+}
 function calcStreak(){
   var set = {};
   doneItems().forEach(function(it){ if (it.date) set[it.date] = true; });
@@ -518,7 +508,10 @@ function switchTab(name){
 /* ============================================================
    오늘의 필사
    ============================================================ */
-function renderBlocks(blocks, fontSize){
+var ICO_NOTEBOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="#5D87B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3" fill="#fff"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>';
+var ICO_CHECK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+
+function renderBlocks(blocks){
   var html = '';
   var i = 0;
   while (i < blocks.length) {
@@ -575,68 +568,26 @@ function setFontSize(delta){
   if (el) el.style.fontSize = fs + 'px';
 }
 
-function meterData(origRaw, typedRaw){
-  var o = normText(origRaw), t = normText(typedRaw);
-  var n = Math.min(o.length, t.length), correct = 0;
-  for (var i = 0; i < n; i++) if (o[i] === t[i]) correct++;
-  var wrong = t.length - correct;
-  var pct = o.length ? Math.min(100, Math.round(t.length / o.length * 100)) : 0;
-  var acc = t.length ? Math.round(correct / t.length * 100) : 0;
-  return { total: o.length, typed: t.length, correct: correct, wrong: wrong, pct: pct, acc: acc };
-}
-
-function updateMeter(){
-  var ta = document.getElementById('typed');
-  if (!ta || !currentDayCtx) return;
-  var m = meterData(currentDayCtx.target, ta.value);
-  var bar = document.getElementById('typeBar');
-  if (bar) bar.style.width = m.pct + '%';
-  var p = document.getElementById('statProg');
-  if (p) p.textContent = m.pct + '%';
-  var c = document.getElementById('statChars');
-  if (c) c.innerHTML = '<b>' + fmtNum(m.typed) + '</b> / ' + fmtNum(m.total) + '자';
-  var a = document.getElementById('statAcc');
-  if (a) {
-    if (m.typed === 0) a.innerHTML = '천천히 따라 적어 보세요';
-    else if (m.wrong > 0) a.innerHTML = '맞은 글자 ' + fmtNum(m.correct) + ' · <span class="wrong">다른 글자 ' + fmtNum(m.wrong) + '</span>';
-    else a.innerHTML = '맞은 글자 ' + fmtNum(m.correct) + ' · 정확도 ' + m.acc + '%';
-  }
-}
-
-function saveDraft(){
-  var ta = document.getElementById('typed');
-  var memo = document.getElementById('memo');
-  if (!ta || !currentDayCtx) return;
-  var k = currentDayCtx.key;
-  if (state.items[k] && state.items[k].done && editingKey !== k) return;
-  if (!ta.value && !(memo && memo.value)) delete state.drafts[k];
-  else state.drafts[k] = { text: ta.value, memo: memo ? memo.value : '', updatedAt: Date.now() };
-  saveState();
-}
-
-function saveCompletion(method){
+function toggleComplete(){
   if (!currentDayCtx) return;
   var ctx = currentDayCtx;
-  var ta = document.getElementById('typed');
-  var memoEl = document.getElementById('memo');
-  var typedRaw = (method === 'typing' && ta) ? ta.value : '';
-  var memo = memoEl ? memoEl.value.trim() : '';
-  var m = meterData(ctx.target, typedRaw);
-  var prev = state.items[ctx.key] || {};
-  var now = new Date();
-  if (method === 'typing' && m.typed === 0) { toast('필사한 내용을 먼저 적어 주세요'); return; }
-  if (method === 'typing' && m.pct < 95 && !prev.done) {
-    if (!window.confirm('지금 ' + m.pct + '% 적었어요. 그래도 오늘 필사를 완료로 저장할까요?')) return;
+  var prev = state.items[ctx.key];
+  if (prev && prev.done) {
+    if (!window.confirm('오늘 공책 필사 완료를 취소할까요?')) return;
+    delete state.items[ctx.key];
+    saveState(true);
+    toast('필사 완료를 취소했어요');
+    renderToday();
+    return;
   }
-  var item = {
+  var now = new Date();
+  state.items[ctx.key] = {
     done: true,
-    method: method,
-    doneAt: prev.done ? prev.doneAt : now.toISOString(),
-    date: prev.done ? prev.date : dateStr(now),
-    chars: m.total,
-    typed: method === 'typing' ? typedRaw.slice(0, 30000) : (prev.typed || ''),
-    memo: memo,
-    acc: method === 'typing' ? m.acc : null,
+    method: 'notebook',
+    doneAt: now.toISOString(),
+    date: dateStr(now),
+    chars: Number(ctx.day.chars) || normText(ctx.target).length,
+    memo: (prev && prev.memo) || '',
     issueNo: ctx.issue.no,
     issueTitle: ctx.issue.title,
     articleId: ctx.art.id,
@@ -645,12 +596,8 @@ function saveCompletion(method){
     day: ctx.day.n,
     dayTotal: ctx.art.days.length
   };
-  state.items[ctx.key] = item;
-  delete state.drafts[ctx.key];
-  editingKey = null;
   saveState(true);
-  shelfRendered = false;
-  toast(method === 'notebook' ? '공책 필사 완료! ✨' : '오늘의 필사 저장 완료! ✨');
+  toast('공책 필사 완료! ✨');
   renderToday();
 }
 
@@ -662,7 +609,7 @@ function currentNeighbor(step){
     for (var i = 0; i < issue.articles.length; i++) if (issue.articles[i].id === cur.articleId) { ai = i; break; }
     if (ai < 0) return null;
     var art = issue.articles[ai];
-    var d = cur.day + step;
+    var d = Math.min(Number(cur.day) || 1, art.days.length) + step;
     if (d >= 1 && d <= art.days.length) return { issue: cur.issue, articleId: art.id, day: d };
     if (step > 0) {
       if (ai + 1 < issue.articles.length) return { issue: cur.issue, articleId: issue.articles[ai + 1].id, day: 1 };
@@ -695,7 +642,6 @@ function currentNeighbor(step){
 function goToPosition(pos){
   if (!pos) return;
   state.current = { issue: Number(pos.issue), articleId: pos.articleId, day: Number(pos.day) };
-  editingKey = null;
   saveState(true);
   if (activeTab !== 'today') switchTab('today'); else renderToday();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -703,7 +649,7 @@ function goToPosition(pos){
 
 function goNeighbor(step, silent){
   currentNeighbor(step).then(function(pos){
-    if (!pos) { if (!silent) toast(step > 0 ? '마지막 날까지 왔어요. 5호가 기다려지네요!' : '첫 날이에요'); return; }
+    if (!pos) { if (!silent) toast(step > 0 ? '마지막 날까지 왔어요!' : '첫 날이에요'); return; }
     goToPosition(pos);
   }).catch(function(){ toast('불러오지 못했어요. 잠시 뒤 다시 해볼래요?'); });
 }
@@ -722,20 +668,21 @@ function renderToday(){
     var art = cur.articleId ? findArticle(issue, cur.articleId) : null;
     if (!art) art = issue.articles[0];
     if (!art) { root.innerHTML = '<div class="error-box">이 호에는 글이 없어요.</div>'; return; }
-    var dayN = Math.min(Math.max(1, Number(cur.day) || 1), art.days.length);
-    if (cur.articleId !== art.id || cur.day !== dayN) {
+    // Day 분할이 바뀌었을 수 있으므로 범위를 벗어나면 안전하게 1일차로 폴백
+    var rawDay = Number(cur.day) || 1;
+    var dayN = (rawDay >= 1 && rawDay <= art.days.length) ? rawDay : 1;
+    if (cur.articleId !== art.id || Number(cur.day) !== dayN || Number(cur.issue) !== Number(issue.no)) {
       state.current = { issue: issue.no, articleId: art.id, day: dayN };
       saveState();
     }
     var day = art.days[dayN - 1];
     var key = dayKey(issue.no, art.id, dayN);
     var item = state.items[key];
-    var draft = state.drafts[key];
+    var isDone = !!(item && item.done);
     var target = dayTargetText(day);
     var artDone = articleDoneCount(issue.no, art.id);
     var artPct = Math.round(artDone / art.days.length * 100);
     currentDayCtx = { key: key, issue: issue, art: art, day: day, target: target };
-    var isEditing = editingKey === key;
     var fs = Number(state.settings.fontSize) || 18;
     var info = catalogIssueInfo(issue.no);
     var issueLabel = (info && info.no === 1 ? '1호' : issue.no + '호');
@@ -753,31 +700,25 @@ function renderToday(){
     html += '<article class="paper">'
       + '<div class="paper-head"><span class="label">오늘의 원문</span>'
       + '<div class="fs-ctrl"><button type="button" id="fsDown" aria-label="글자 작게"><span class="a-s">가</span></button><button type="button" id="fsUp" aria-label="글자 크게"><span class="a-l">가</span></button></div></div>'
-      + '<div class="orig-text" id="origText" style="font-size:' + fs + 'px">' + renderBlocks(day.blocks, fs) + '</div>'
+      + '<div class="orig-text" id="origText" style="font-size:' + fs + 'px">' + renderBlocks(day.blocks) + '</div>'
       + refsHTML(art)
       + '</article>';
 
-    if (item && item.done && !isEditing) {
-      var methodLabel = item.method === 'notebook' ? '공책 필사' : '직접 필사';
+    if (isDone) {
       html += '<div class="done-card">'
-        + '<span class="done-badge"><span class="dot"></span>오늘 필사 완료</span>'
-        + '<div class="done-meta">' + esc(prettyDate(item.date)) + ' · ' + methodLabel + ' · ' + fmtNum(item.chars) + '자'
-        + (item.method === 'typing' && item.acc != null ? ' · 정확도 ' + item.acc + '%' : '') + '</div>'
-        + (item.memo ? '<div class="done-memo">' + esc(item.memo) + '</div>' : '<div class="done-memo empty">아직 한 줄 묵상이 없어요. 다시 쓰기를 눌러 남길 수 있어요.</div>')
-        + (item.method === 'typing' && item.typed ? '<details class="done-typed"><summary>내가 적은 필사 보기</summary><pre>' + esc(item.typed) + '</pre></details>' : '')
-        + '<div class="done-actions"><button type="button" class="btn primary" id="nextAfterDone">다음 날 이어가기 →</button><button type="button" class="btn ghost" id="editDone">다시 쓰기</button></div>'
+        + '<div class="done-top"><span class="done-badge"><span class="dot"></span>오늘 공책 필사 완료</span>'
+        + '<span class="done-day">Day ' + dayN + ' / ' + art.days.length + '</span></div>'
+        + '<div class="done-meta">' + esc(prettyDate(item.date)) + ' · 공책 필사 · ' + fmtNum(item.chars || day.chars) + '자</div>'
+        + '<div class="done-stats"><span>연속 필사<b>' + calcStreak() + '일</b></span><span>누적 일수<b>' + distinctDays() + '일</b></span><span>총 글자 수<b>' + fmtNum(totalDoneChars()) + '자</b></span></div>'
+        + (item.memo ? '<div class="done-memo">' + esc(item.memo) + '</div>' : '')
+        + '<div class="done-actions"><button type="button" class="btn primary" id="nextAfterDone">다음 날 이어가기 →</button><button type="button" class="btn ghost" id="completeBtn">완료 취소</button></div>'
         + '</div>';
     } else {
-      var prefill = isEditing && item ? (item.typed || '') : (draft ? (draft.text || '') : '');
-      var memoPrefill = isEditing && item ? (item.memo || '') : (draft ? (draft.memo || '') : '');
-      html += '<div class="write-card">'
-        + '<div class="write-label"><span class="label">' + (isEditing ? '필사 다시 쓰기' : '직접 필사하기') + '</span><span class="hint">타자로 따라 적으면 진행률이 올라가요</span></div>'
-        + '<textarea id="typed" placeholder="원문을 보며 여기에 따라 적어 보세요…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + esc(prefill) + '</textarea>'
-        + '<div class="meter"><div class="bar small"><i id="typeBar"></i></div>'
-        + '<div class="meter-stats"><span><b id="statProg">0%</b></span><span id="statChars"></span><span id="statAcc"></span></div></div>'
-        + '<input type="text" id="memo" class="memo-input" maxlength="300" placeholder="오늘 마음에 남은 한 줄 (선택)" value="' + esc(memoPrefill) + '">'
-        + '<button type="button" class="btn primary" id="doneBtn">' + (isEditing ? '수정 저장' : '오늘 필사 완료') + '</button>'
-        + '<button type="button" class="btn ghost" id="notebookBtn">공책에 필사했어요 (바로 완료 체크)</button>'
+      html += '<div class="finish-card">'
+        + '<div class="finish-ico" aria-hidden="true">' + ICO_NOTEBOOK + '</div>'
+        + '<div class="finish-title">오늘의 공책 필사</div>'
+        + '<div class="finish-sub">공책에 오늘 원문을 다 적었으면,<br>아래 버튼으로 완료를 남겨 두세요.</div>'
+        + '<button type="button" class="btn primary" id="completeBtn">' + ICO_CHECK + '오늘 공책 필사 완료</button>'
         + '</div>';
     }
     root.innerHTML = html;
@@ -789,18 +730,9 @@ function renderToday(){
     document.getElementById('shelfJumpBtn').onclick = function(){ switchTab('shelf'); };
     document.getElementById('fsDown').onclick = function(){ setFontSize(-1); };
     document.getElementById('fsUp').onclick = function(){ setFontSize(1); };
-
-    if (item && item.done && !isEditing) {
+    document.getElementById('completeBtn').onclick = toggleComplete;
+    if (isDone) {
       document.getElementById('nextAfterDone').onclick = function(){ goNeighbor(1); };
-      document.getElementById('editDone').onclick = function(){ editingKey = key; renderToday(); };
-    } else {
-      var ta = document.getElementById('typed');
-      var memoEl = document.getElementById('memo');
-      ta.addEventListener('input', function(){ updateMeter(); saveDraft(); });
-      memoEl.addEventListener('input', function(){ saveDraft(); });
-      document.getElementById('doneBtn').onclick = function(){ saveCompletion('typing'); };
-      document.getElementById('notebookBtn').onclick = function(){ saveCompletion('notebook'); };
-      updateMeter();
     }
   }).catch(function(err){
     if (token !== todayToken) return;
@@ -831,7 +763,6 @@ function renderShelf(){
     var html = '';
     loaded.forEach(function(iss, idx){
       var pal = idx % ISSUE_PALETTE;
-      var info = catalogIssueInfo(iss.no);
       var done = issueDoneCount(iss.no);
       var pct = iss.dayCount ? Math.round(done / iss.dayCount * 100) : 0;
       var isOpen = !!openIssues[iss.no];
@@ -874,7 +805,6 @@ function renderShelf(){
       html += '</div></section>';
     });
     root.innerHTML = html;
-    shelfRendered = true;
 
     root.querySelectorAll('[data-issue-toggle]').forEach(function(btn){
       btn.onclick = function(){
@@ -924,7 +854,7 @@ function renderRecord(){
   });
   var days = distinctDays();
   var streak = calcStreak();
-  var chars = items.reduce(function(s, it){ return s + (Number(it.chars) || 0); }, 0);
+  var chars = totalDoneChars();
   var html = '';
   html += '<div class="stat-grid">'
     + '<div class="stat wide"><div class="k">연속 필사</div><div class="v">' + streak + '<small>일</small></div></div>'
@@ -932,23 +862,21 @@ function renderRecord(){
     + '<div class="stat pink"><div class="k">총 필사 글자 수</div><div class="v">' + fmtNum(chars) + '<small>자</small></div></div>'
     + '</div>';
 
-  html += '<div class="section-title"><h2>내가 적은 필사 · 묵상</h2><span>' + (items.length ? items.length + '조각' : '아직 없음') + '</span></div>';
+  html += '<div class="section-title"><h2>날짜별 필사 기록</h2><span>' + (items.length ? items.length + '조각' : '아직 없음') + '</span></div>';
   if (!items.length) {
-    html += '<div class="empty-box"><div class="big">아직 필사 기록이 없어요.<br>오늘의 첫 문장을 천천히 적어 볼까요?</div>'
+    html += '<div class="empty-box"><div class="big">아직 필사 기록이 없어요.<br>오늘 원문을 공책에 적고 완료를 눌러 볼까요?</div>'
       + '<button type="button" class="btn primary" id="goTodayFromRecord">오늘의 필사 열기</button></div>';
   } else {
     html += '<div class="rec-list">';
     items.forEach(function(it){
       var k = dayKey(it.issueNo, it.articleId, it.day);
       var method = it.method === 'notebook' ? '공책 필사' : '직접 필사';
+      var dayLabel = 'Day ' + it.day + (it.dayTotal ? ' / ' + it.dayTotal : '');
       html += '<div class="rec-card" data-rec="' + esc(k) + '">'
         + '<div class="rec-top"><span class="rec-date">' + esc(prettyDate(it.date)) + '</span><span class="rec-method">' + method + '</span></div>'
-        + '<div class="rec-title">' + esc(it.issueNo + '호 · ') + dispTitle(it.articleTitle || '') + '<small>Day ' + it.day + (it.dayTotal ? ' / ' + it.dayTotal : '') + '</small></div>'
+        + '<div class="rec-title">' + esc(it.issueNo + '호 · ') + dispTitle(it.articleTitle || '') + '<small>' + dayLabel + '</small></div>'
         + (it.memo ? '<div class="rec-memo">' + esc(it.memo) + '</div>' : '')
-        + '<div class="rec-foot"><span>' + fmtNum(it.chars) + '자' + (it.acc != null ? ' · 정확도 ' + it.acc + '%' : '') + '</span>'
-        + (it.method === 'typing' && it.typed ? '<button type="button" class="link-btn" data-rec-toggle="' + esc(k) + '">내가 적은 필사 보기</button>' : '')
-        + '</div>'
-        + (it.method === 'typing' && it.typed ? '<pre class="rec-typed hidden" data-rec-typed="' + esc(k) + '">' + esc(it.typed) + '</pre>' : '')
+        + '<div class="rec-foot"><span>' + fmtNum(it.chars) + '자</span></div>'
         + '</div>';
     });
     html += '</div>';
@@ -956,7 +884,7 @@ function renderRecord(){
 
   html += '<div class="backup-card">'
     + '<h3>기록 백업</h3>'
-    + '<p>필사한 내용과 묵상은 이 기기에만 저장돼요. 기기를 바꾸거나 기록이 걱정될 때 JSON 파일로 내보내 두면 다시 가져올 수 있어요.</p>'
+    + '<p>필사 완료 기록은 이 기기에만 저장돼요. 기기를 바꾸거나 기록이 걱정될 때 JSON 파일로 내보내 두면 다시 가져올 수 있어요.</p>'
     + '<div class="backup-btns">'
     + '<button type="button" class="btn soft small" id="exportBtn">내보내기 (JSON)</button>'
     + '<button type="button" class="btn small ghost" id="importBtn">가져오기 (JSON)</button>'
@@ -968,15 +896,6 @@ function renderRecord(){
 
   var go = document.getElementById('goTodayFromRecord');
   if (go) go.onclick = function(){ switchTab('today'); };
-  root.querySelectorAll('[data-rec-toggle]').forEach(function(btn){
-    btn.onclick = function(){
-      var k = btn.getAttribute('data-rec-toggle');
-      var pre = root.querySelector('[data-rec-typed="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]');
-      if (!pre) return;
-      var hidden = pre.classList.toggle('hidden');
-      btn.textContent = hidden ? '내가 적은 필사 보기' : '접기';
-    };
-  });
   var exp = document.getElementById('exportBtn');
   if (exp) exp.onclick = exportBackup;
   var imp = document.getElementById('importBtn'), file = document.getElementById('importFile');
@@ -1019,8 +938,6 @@ function importBackup(file){
     var cnt = Object.keys(incoming.items).length;
     if (!window.confirm('백업 파일의 필사 기록 ' + cnt + '개로 지금 기록을 덮어쓸까요?\n(취소를 누르면 가져오지 않아요)')) return;
     state = normalizeState(incoming);
-    editingKey = null;
-    shelfRendered = false;
     saveState(true);
     renderRecord();
     toast('필사 기록 ' + cnt + '개를 불러왔어요');
