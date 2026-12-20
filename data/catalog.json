@@ -1,0 +1,43 @@
+{
+ "app": "확증과 비평 필사",
+ "series": "확증과 비평",
+ "generated": "2026-12-20",
+ "issues": [
+  {
+   "no": 1,
+   "file": "data/issue_01.json",
+   "title": "삼일 하나님을 앎",
+   "date": "2015년 가을",
+   "articleCount": 11,
+   "dayCount": 223,
+   "chars": 111726
+  },
+  {
+   "no": 2,
+   "file": "data/issue_02.json",
+   "title": "삼일 하나님을 체험함",
+   "date": "2016년 봄",
+   "articleCount": 10,
+   "dayCount": 220,
+   "chars": 114666
+  },
+  {
+   "no": 3,
+   "file": "data/issue_03.json",
+   "title": "삼일 하나님과의 연결",
+   "date": "2016년 가을",
+   "articleCount": 11,
+   "dayCount": 228,
+   "chars": 115447
+  },
+  {
+   "no": 4,
+   "file": "data/issue_04.json",
+   "title": "삼일 하나님의 실재화 - 생명 주시며, 일곱 배로 강화되신 영",
+   "date": "2017, 봄",
+   "articleCount": 10,
+   "dayCount": 206,
+   "chars": 103279
+  }
+ ]
+}
