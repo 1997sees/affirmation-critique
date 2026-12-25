@@ -164,25 +164,143 @@ h1,h2,h3,p{margin:0}
 .done-actions .btn.primary{flex:1.4}
 .done-actions .btn.ghost{flex:1}
 
-/* ---------- shelf ---------- */
-.shelf-intro{font-family:var(--hand);font-size:13px;color:var(--ink-soft);margin:0 4px 12px;line-height:1.65}
-.issue-card{border-radius:var(--r-xl);padding:16px;margin-bottom:14px;background:var(--issue-bg,#E6F0FC)}
-.issue-card[data-pal="0"]{--issue-bg:#E3EFFC;--issue-ink:#4C76A8;--issue-chip:#F4F9FF}
-.issue-card[data-pal="1"]{--issue-bg:#FBEFD6;--issue-ink:#96743E;--issue-chip:#FFF9EC}
-.issue-card[data-pal="2"]{--issue-bg:#FAE3DE;--issue-ink:#A6655C;--issue-chip:#FFF5F2}
-.issue-card[data-pal="3"]{--issue-bg:#E2F0E6;--issue-ink:#4F7C61;--issue-chip:#F5FBF7}
-.issue-head{display:flex;align-items:center;gap:11px;width:100%;text-align:left}
-.issue-num{background:var(--issue-chip);color:var(--issue-ink);font-weight:800;font-size:13px;border-radius:14px;padding:8px 10px;flex:0 0 auto;min-width:42px;text-align:center}
-.issue-info{flex:1;min-width:0}
-.issue-info h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
-.issue-info p{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
-.issue-pct{font-family:var(--hand);font-size:13px;font-weight:700;color:var(--issue-ink);white-space:nowrap}
-.issue-card>.bar{margin-top:12px;background:rgba(255,255,255,.72)}
-.issue-card[data-pal="0"] .bar>i{background:#9CC0EA}
-.issue-card[data-pal="1"] .bar>i{background:#E4BE7E}
-.issue-card[data-pal="2"] .bar>i{background:#E3A198}
-.issue-card[data-pal="3"] .bar>i{background:#94C1A4}
-.issue-card[data-pal="1"] .blk-h::before,.issue-card[data-pal="1"] .art-no{background:#E4BE7E}
+/* ---------- shelf — 진짜 나무 책장 ---------- */
+.shelf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 4px 12px}
+.shelf-head h2{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.shelf-sub{font-family:var(--hand);font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin-top:3px}
+.shelf-stats{text-align:right;flex:0 0 auto;line-height:1.45;padding-top:2px}
+.shelf-stats b{display:block;font-size:12.5px;font-weight:800;color:var(--sky-ink)}
+.shelf-stats span{font-family:var(--hand);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.shelf-hint{font-family:var(--hand);font-size:11.5px;color:var(--muted);text-align:center;margin:9px 2px 0}
+
+[data-tone="sky"]{--bk1:#BCD8F4;--bk2:#9CC2E9;--bki:#27496F;--bka:#5E8FC9}
+[data-tone="butter"]{--bk1:#FAEDC6;--bk2:#F2DA9C;--bki:#74551C;--bka:#D5A24A}
+[data-tone="rose"]{--bk1:#F6D3CD;--bk2:#ECB7AF;--bki:#7A423C;--bka:#D7847A}
+[data-tone="sage"]{--bk1:#D3E8D7;--bk2:#B3D4BB;--bki:#3A614E;--bka:#74A98A}
+[data-tone="lavender"]{--bk1:#E1D7F3;--bk2:#C6B8E7;--bki:#544271;--bka:#9B86CE}
+[data-tone="peach"]{--bk1:#FADDC4;--bk2:#F2C29D;--bki:#825026;--bka:#DA9659}
+[data-tone="mint"]{--bk1:#D3EBE5;--bk2:#ADD8CF;--bki:#30615A;--bka:#6AAFA2}
+[data-tone="blush"]{--bk1:#F8D8E0;--bk2:#ECB8C7;--bki:#7F4057;--bka:#CF7E9A}
+[data-tone="sand"]{--bk1:#F0E3CB;--bk2:#DFC9A3;--bki:#67522E;--bka:#B8995F}
+[data-tone="peri"]{--bk1:#D8E1F6;--bk2:#B7C7EE;--bki:#3F5384;--bka:#7E96D1}
+[data-tone="clay"]{--bk1:#EFD6C5;--bk2:#E0B8A0;--bki:#774A37;--bka:#C58467}
+[data-tone="aqua"]{--bk1:#D0E9F0;--bk2:#A9D4E0;--bki:#2C5D69;--bka:#64A9BB}
+[data-tone="lilac"]{--bk1:#EAD9EE;--bk2:#D2B6DB;--bki:#5F3C73;--bka:#A97EB8}
+[data-tone="honey"]{--bk1:#F7E8C0;--bk2:#ECD292;--bki:#71531D;--bka:#CDA343}
+[data-tone="skyPale"]{--bk1:#DCEAF5;--bk2:#BBD3E7;--bki:#395C7A;--bka:#789FC0}
+
+.bookshelf{
+  position:relative;border-radius:26px 26px 16px 16px;padding:14px 9px 0;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 5%, rgba(255,255,255,0) 16%, rgba(0,0,0,.03) 86%, rgba(90,60,25,.18) 100%),
+    linear-gradient(180deg, #F1D6AB 0%, #E7C796 7%, #DFBA87 46%, #D4AA74 100%);
+  box-shadow:0 18px 34px -14px rgba(110,80,40,.42), 0 4px 10px rgba(110,80,40,.13), inset 0 1px 0 rgba(255,255,255,.6);
+  scroll-margin-top:8px;
+}
+.shelf-unit{position:relative}
+.shelf-wall{
+  position:relative;border-radius:5px 5px 0 0;padding:15px 8px 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(150,110,60,.05) 0 1px, rgba(150,110,60,0) 1px 34px),
+    linear-gradient(180deg, #E7D3B5 0%, #F7EEDD 17%, #F4EAD6 74%, #ECDDC5 100%);
+  box-shadow:inset 6px 0 8px -8px rgba(95,65,30,.35), inset -6px 0 8px -8px rgba(95,65,30,.35), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.shelf-wall::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg, rgba(96,66,30,.30), rgba(96,66,30,.08) 55%, rgba(96,66,30,0))}
+.shelf-books{position:relative;display:flex;align-items:flex-end;gap:5px;z-index:4}
+.shelf-board{
+  position:relative;height:15px;z-index:3;border-radius:0 0 4px 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(120,80,35,.05) 0 1px, rgba(120,80,35,0) 1px 46px),
+    linear-gradient(180deg, #FBEED5 0%, #F5DFBB 4px, #E9C996 5px, #DBB37E 56%, #C59A63 100%);
+  box-shadow:0 8px 10px -4px rgba(96,66,30,.42), inset 0 1px 0 rgba(255,255,255,.72), inset 0 -2px 0 rgba(110,75,35,.22);
+}
+.shelf-board::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:rgba(255,255,255,.45)}
+.shelf-unit:last-child .shelf-board{height:19px;border-radius:0 0 14px 14px;
+  box-shadow:0 10px 16px -6px rgba(96,66,30,.42), inset 0 1px 0 rgba(255,255,255,.72), inset 0 -3px 0 rgba(110,75,35,.26)}
+
+.book{
+  position:relative;flex:1 1 0;width:0;min-width:0;height:var(--bh,168px);
+  display:flex;flex-direction:column;align-items:center;
+  padding:7px 2px 6px;border-radius:7px 7px 3px 3px;overflow:hidden;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.20) 8%, rgba(255,255,255,0) 26%, rgba(0,0,0,0) 72%, rgba(0,0,0,.08) 90%, rgba(0,0,0,.16) 100%),
+    linear-gradient(180deg, var(--bk1), var(--bk2));
+  box-shadow:0 5px 6px -2px rgba(85,60,30,.38), 0 1px 2px rgba(85,60,30,.22), inset 0 1px 0 rgba(255,255,255,.6);
+  color:var(--bki);text-align:center;transition:transform .12s ease, box-shadow .12s ease;
+}
+.book::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,255,255,.60), rgba(255,255,255,.24) 60%, rgba(255,255,255,.05))}
+.book:active{transform:translateY(2px)}
+.book.is-selected{box-shadow:0 0 0 2px #FFFDF7, 0 0 0 3.5px rgba(76,118,168,.32), 0 8px 10px -3px rgba(85,60,30,.35), inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* 1호 — 양장본처럼 도톰하게, 금박 띠와 시리즈명을 단 책 */
+.book.first{
+  flex:1.34 1 0;padding:13px 2px 12px;border-radius:8px 8px 3px 3px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.70) 0%, rgba(255,255,255,.22) 8%, rgba(255,255,255,0) 24%, rgba(0,0,0,0) 70%, rgba(0,0,0,.10) 90%, rgba(0,0,0,.22) 100%),
+    linear-gradient(180deg, #9DC3EA 0%, #C3DCF5 25%, #B6D5F1 60%, #8FB6E0 100%);
+  box-shadow:0 11px 11px -3px rgba(70,50,25,.44), 0 2px 3px rgba(70,50,25,.28), inset 0 1px 0 rgba(255,255,255,.72);
+  transform:translateY(3px);z-index:4;
+}
+.book.first:active{transform:translateY(5px)}
+.book.first.is-selected{box-shadow:0 0 0 2px #FFFDF7, 0 0 0 3.5px rgba(76,118,168,.34), 0 12px 12px -3px rgba(70,50,25,.44), inset 0 1px 0 rgba(255,255,255,.72)}
+.book.first.is-selected:active{transform:translateY(5px)}
+.bk-foil{position:absolute;left:6px;right:6px;height:6px;pointer-events:none;border-radius:2px;
+  border-top:1.5px solid rgba(253,243,208,.95);border-bottom:1.5px solid rgba(253,243,208,.55)}
+.bk-foil.top{top:5px}
+.bk-foil.bot{bottom:5px}
+
+.bk-no{position:relative;z-index:1;flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1;
+  background:rgba(255,255,255,.80);color:var(--bki);border-radius:999px;padding:3px 6px;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(80,60,30,.10)}
+.book.first .bk-no{font-size:10.5px;padding:3px 8px;background:rgba(255,252,242,.94)}
+.bk-titlewrap{flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:2px;margin-top:6px;overflow:hidden}
+.book.first .bk-titlewrap{margin-top:5px}
+.bk-title{writing-mode:vertical-rl;height:100%;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1.18;letter-spacing:-.01em;white-space:pre;overflow:hidden;text-align:start}
+.book.first .bk-title{font-size:14px;line-height:1.12;letter-spacing:.01em}
+.bk-series{writing-mode:vertical-rl;font-family:var(--hand);font-size:8px;line-height:1;letter-spacing:.08em;color:var(--bki);opacity:.72;white-space:nowrap;padding-top:2px}
+.bk-gauge{flex:0 0 auto;width:64%;height:4px;border-radius:99px;background:rgba(255,255,255,.65);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(90,70,40,.06)}
+.bk-gauge i{display:block;height:100%;border-radius:99px;background:var(--bka)}
+.bk-days{flex:0 0 auto;font-family:var(--hand);font-size:8.5px;line-height:1.2;color:var(--bki);opacity:.72;margin-top:3px;white-space:nowrap;letter-spacing:-.01em}
+.book.first .bk-days{font-size:9px}
+.bk-done{position:absolute;top:5px;left:4px;font-size:9px;line-height:1;color:var(--bki);opacity:.9}
+.bk-ribbon{position:absolute;top:0;right:4px;width:6px;height:15px;background:var(--bka);opacity:.95;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+
+/* 선택한 책 — 아래 상세 패널 */
+.issue-detail{margin-top:12px;background:var(--paper);border-radius:var(--r-xl);padding:16px 16px 8px;
+  box-shadow:0 8px 24px rgba(130,105,70,.08);scroll-margin-top:10px}
+.issue-detail[data-pal="0"]{--issue-ink:#4C76A8;--issue-chip:#F4F9FF}
+.issue-detail[data-pal="1"]{--issue-ink:#96743E;--issue-chip:#FFF9EC}
+.issue-detail[data-pal="2"]{--issue-ink:#A6655C;--issue-chip:#FFF5F2}
+.issue-detail[data-pal="3"]{--issue-ink:#4F7C61;--issue-chip:#F5FBF7}
+.issue-detail[data-pal="0"] .bar>i{background:#9CC0EA}
+.issue-detail[data-pal="1"] .bar>i{background:#E4BE7E}
+.issue-detail[data-pal="2"] .bar>i{background:#E3A198}
+.issue-detail[data-pal="3"] .bar>i{background:#94C1A4}
+.detail-top{display:flex;gap:12px;align-items:stretch}
+.detail-cover{position:relative;flex:0 0 86px;border-radius:18px;padding:11px 6px 9px;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+  background:linear-gradient(165deg, var(--bk1), var(--bk2));color:var(--bki);
+  box-shadow:0 6px 12px -4px rgba(85,60,30,.28), inset 0 1px 0 rgba(255,255,255,.55)}
+.detail-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(90deg, rgba(0,0,0,.13), rgba(0,0,0,0))}
+.dc-series{font-family:var(--hand);font-size:8.5px;opacity:.75;letter-spacing:.04em}
+.dc-no{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-top:2px}
+.dc-title{font-family:var(--serif);font-size:10.5px;font-weight:700;line-height:1.3;text-align:center;margin-top:3px;word-break:keep-all}
+.dc-bar{width:72%;height:4px;border-radius:99px;background:rgba(255,255,255,.6);overflow:hidden;margin-top:auto}
+.dc-bar i{display:block;height:100%;background:var(--bka);border-radius:99px}
+.detail-info{flex:1;min-width:0}
+.detail-chip{display:inline-block;background:var(--issue-chip);color:var(--issue-ink);font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;line-height:1.2}
+.detail-info h3{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:7px}
+.detail-info p{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
+.detail-info .bar{margin-top:10px;background:var(--cream-deep)}
+.detail-prog{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-family:var(--hand);font-size:11px;color:var(--ink-soft)}
+.detail-prog span:last-child{color:var(--muted)}
+.detail-actions{display:flex;gap:8px;margin-top:14px}
+.detail-actions .btn{padding:13px 10px;font-size:14px;border-radius:18px}
+.detail-actions .btn.primary{flex:1.5}
+.detail-actions .btn.ghost{flex:1}
+.detail-back{display:block;margin:10px auto 0;padding:6px 12px;font-family:var(--hand);font-size:11.5px;color:var(--muted)}
 .issue-body{margin-top:14px}
 .issue-empty{font-family:var(--hand);font-size:12.5px;color:var(--ink-soft);padding:10px 2px 2px}
 .art-row{background:var(--issue-chip, rgba(255,255,255,.8));border-radius:var(--r-lg);padding:13px 14px;margin-bottom:9px}
@@ -337,7 +455,6 @@ h1,h2,h3,p{margin:0}
 
     <!-- 책장 -->
     <section id="tab-shelf" class="hidden" aria-label="책장">
-      <p class="shelf-intro" id="shelfIntro">호수별로 모아 둔 글들이에요. 읽고 싶은 편과 날을 골라 바로 필사할 수 있어요.</p>
       <div id="shelfRoot"></div>
     </section>
 
@@ -828,11 +945,257 @@ function renderToday(){
 }
 
 /* ============================================================
-   책장
+   책장 — 진짜 나무 책장 (3단 선반에 꽂힌 1~15호)
    ============================================================ */
+var BOOK_TONES = ['sky','butter','rose','sage','lavender','peach','mint','blush','sand','peri','clay','aqua','lilac','honey','skyPale'];
+var BOOK_HEIGHTS = [188,176,166,172,164,170,162,168,160,172,164,168,158,166,164];
+var BOOK_SHORT = {
+  1: '삼일 하나님을 앎',
+  2: '삼일 하나님을\n체험함',
+  3: '삼일 하나님과의\n연결',
+  4: '삼일 하나님의\n실재화',
+  5: '완결·복합되신\n영',
+  6: '하나님의\n경륜 (1)',
+  7: '하나님의\n경륜 (2)',
+  8: '신화(神化)',
+  9: '신화(2)',
+  10: '모든 것을 포함하신\n그리스도',
+  11: '거치신 과정들',
+  12: '공기 같은 영이신\n그리스도',
+  13: '공기 같은 영을\n체험함',
+  14: '그리스도의\n충만한 사역',
+  15: '단체적인\n그리스도'
+};
+var shelfData = [];
+var shelfSelected = null;
+var shelfPerRow = 5;
+
+function bookTone(no){ return BOOK_TONES[(Math.max(1, Number(no)) - 1) % BOOK_TONES.length]; }
+function bookHeight(no){ return BOOK_HEIGHTS[(Math.max(1, Number(no)) - 1) % BOOK_HEIGHTS.length]; }
+function bookShort(no, fallback){ return BOOK_SHORT[Number(no)] || fallback || ''; }
+function shelfIssueInfo(no){
+  for (var i = 0; i < shelfData.length; i++) if (Number(shelfData[i].no) === Number(no)) return shelfData[i];
+  return null;
+}
+
+function bookHTML(iss){
+  var no = Number(iss.no);
+  var done = issueDoneCount(no);
+  var pct = iss.dayCount ? Math.min(100, Math.round(done / iss.dayCount * 100)) : 0;
+  var full = iss.dayCount > 0 && done >= iss.dayCount;
+  var isFirst = (no === 1);
+  var sel = (Number(shelfSelected) === no);
+  var short = bookShort(no, iss.title);
+  var h = isFirst ? 188 : bookHeight(no);
+  var aria = no + '호 ' + iss.title + ', ' + iss.dayCount + '일 중 ' + done + '일 필사';
+  var html = '<button type="button" class="book' + (isFirst ? ' first' : '') + (sel ? ' is-selected' : '') + (full ? ' is-full' : '') + '"'
+    + ' data-book="' + no + '" data-tone="' + bookTone(no) + '" style="--bh:' + h + 'px"'
+    + ' aria-label="' + esc(aria) + '" aria-pressed="' + sel + '">';
+  if (isFirst) html += '<span class="bk-foil top" aria-hidden="true"></span>';
+  html += '<span class="bk-no">' + no + '호</span>'
+    + '<span class="bk-titlewrap">'
+    + (isFirst ? '<span class="bk-series" aria-hidden="true">확증과 비평</span>' : '')
+    + '<span class="bk-title">' + esc(short) + '</span></span>'
+    + '<span class="bk-gauge" aria-hidden="true"><i style="width:' + pct + '%"></i></span>'
+    + '<span class="bk-days" aria-hidden="true">' + done + '/' + iss.dayCount + (isFirst ? '일' : '') + '</span>';
+  if (isFirst) html += '<span class="bk-foil bot" aria-hidden="true"></span>';
+  if (full) html += '<span class="bk-done" aria-hidden="true">★</span>';
+  else if (done > 0) html += '<span class="bk-ribbon" aria-hidden="true"></span>';
+  html += '</button>';
+  return html;
+}
+
+function shelfHeaderHTML(){
+  var totalDays = 0, totalArticles = 0, full = 0, doneTotal = 0;
+  shelfData.forEach(function(iss){
+    totalDays += Number(iss.dayCount) || 0;
+    totalArticles += iss.articles.length;
+    var d = issueDoneCount(iss.no);
+    doneTotal += d;
+    if (iss.dayCount && d >= iss.dayCount) full++;
+  });
+  var firstNo = shelfData.length ? Number(shelfData[0].no) : 1;
+  var lastNo = shelfData.length ? Number(shelfData[shelfData.length - 1].no) : firstNo;
+  var range = firstNo === lastNo ? (firstNo + '호') : (firstNo + '~' + lastNo + '호');
+  return '<div class="shelf-head"><div>'
+    + '<h2>우리 책장</h2>'
+    + '<p class="shelf-sub" id="shelfIntro">「' + esc(catalog.series || '확증과 비평') + '」 ' + range + ' · ' + totalArticles + '편 · 모두 ' + fmtNum(totalDays) + '일</p>'
+    + '</div><div class="shelf-stats"><b>' + full + '권 완독</b><span>필사한 날 ' + fmtNum(doneTotal) + ' / ' + fmtNum(totalDays) + '일</span></div></div>';
+}
+
+function bookshelfHTML(){
+  var per = shelfPerRow;
+  var html = '<div class="bookshelf" aria-label="확증과 비평 책장">';
+  for (var i = 0; i < shelfData.length; i += per) {
+    var row = shelfData.slice(i, i + per);
+    html += '<div class="shelf-unit"><div class="shelf-wall"><div class="shelf-books">';
+    row.forEach(function(iss){ html += bookHTML(iss); });
+    html += '</div></div><div class="shelf-board" aria-hidden="true"></div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function articlesHTML(iss){
+  if (!iss.articles.length) return '<div class="issue-empty">아직 글이 없어요.</div>';
+  var html = '';
+  iss.articles.forEach(function(art){
+    var ad = articleDoneCount(iss.no, art.id);
+    var apct = art.days.length ? Math.round(ad / art.days.length * 100) : 0;
+    var aKey = iss.no + ':' + art.id;
+    var aOpen = !!openArticles[aKey];
+    var meta = [art.author, art.days.length + '일', art.chars ? fmtNum(art.chars) + '자' : null].filter(Boolean).join(' · ');
+    html += '<div class="art-row" data-art="' + esc(art.id) + '">'
+      + '<button type="button" class="art-head" data-art-toggle="' + esc(aKey) + '" aria-expanded="' + aOpen + '">'
+      + '<span class="art-no">' + pad2(art.no) + '</span>'
+      + '<span class="art-main"><b>' + dispTitle(art.title) + '</b><small>' + esc(meta) + (ad ? ' · ' + ad + '일 완료' : '') + '</small></span>'
+      + '<span class="art-chev">' + (aOpen ? '접기' : 'Day 보기') + '</span>'
+      + '</button>'
+      + '<div class="bar small"><i style="width:' + apct + '%"></i></div>'
+      + '<div class="art-days' + (aOpen ? '' : ' hidden') + '">'
+      + '<div class="day-grid">';
+    art.days.forEach(function(d){
+      var k = dayKey(iss.no, art.id, d.n);
+      var isDone = !!(state.items[k] && state.items[k].done);
+      var isCur = !!(state.current && Number(state.current.issue) === Number(iss.no) && state.current.articleId === art.id && Number(state.current.day) === d.n);
+      html += '<button type="button" class="day-chip' + (isDone ? ' done' : '') + (isCur ? ' cur' : '') + '" data-jump-issue="' + iss.no + '" data-jump-art="' + esc(art.id) + '" data-jump-day="' + d.n + '" aria-label="' + esc(art.title) + ' Day ' + d.n + (isDone ? ' 완료' : '') + '">' + d.n + '</button>';
+    });
+    html += '</div><div class="day-legend"><span><i></i>아직</span><span class="lg-done"><i></i>완료</span><span>숫자를 누르면 그 날부터 필사해요</span></div>'
+      + '</div></div>';
+  });
+  return html;
+}
+
+function issueDetailHTML(iss){
+  var no = Number(iss.no);
+  var pal = (no - 1) % ISSUE_PALETTE;
+  var done = issueDoneCount(no);
+  var pct = iss.dayCount ? Math.min(100, Math.round(done / iss.dayCount * 100)) : 0;
+  var isOpen = !!openIssues[no];
+  var short = bookShort(no, iss.title);
+  return '<div class="issue-detail" data-pal="' + pal + '" data-tone="' + bookTone(no) + '" data-detail-issue="' + no + '">'
+    + '<div class="detail-top">'
+    + '<div class="detail-cover" aria-hidden="true"><span class="dc-series">확증과 비평</span><span class="dc-no">' + no + '</span><span class="dc-title">' + esc(short) + '</span><span class="dc-bar"><i style="width:' + pct + '%"></i></span></div>'
+    + '<div class="detail-info">'
+    + '<span class="detail-chip">' + no + '호' + (iss.date ? ' · ' + esc(iss.date) : '') + '</span>'
+    + '<h3>' + dispTitle(iss.title) + '</h3>'
+    + '<p>' + esc(iss.articles.length + '편 · ' + iss.dayCount + '일') + '</p>'
+    + '<div class="bar"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="detail-prog"><span>이 호 진도 ' + pct + '%</span><span>' + done + ' / ' + iss.dayCount + '일 필사</span></div>'
+    + '</div></div>'
+    + '<div class="detail-actions">'
+    + '<button type="button" class="btn primary" data-continue="' + no + '">이어서 필사하기 →</button>'
+    + '<button type="button" class="btn ghost" data-list-toggle="' + no + '" aria-expanded="' + isOpen + '">' + (isOpen ? '목록 접기' : '목록 보기') + '</button>'
+    + '</div>'
+    + '<div class="issue-body' + (isOpen ? '' : ' hidden') + '">' + articlesHTML(iss) + '</div>'
+    + '<button type="button" class="detail-back" data-back-shelf>↑ 책장으로</button>'
+    + '</div>';
+}
+
+function nextPositionInIssue(iss){
+  for (var i = 0; i < iss.articles.length; i++) {
+    var art = iss.articles[i];
+    for (var j = 0; j < art.days.length; j++) {
+      var k = dayKey(iss.no, art.id, art.days[j].n);
+      if (!(state.items[k] && state.items[k].done)) return { issue: iss.no, articleId: art.id, day: art.days[j].n };
+    }
+  }
+  var a0 = iss.articles[0];
+  return a0 ? { issue: iss.no, articleId: a0.id, day: 1 } : null;
+}
+
+function renderShelfView(){
+  if (!catalog || !shelfData.length) return;
+  var root = document.getElementById('shelfRoot');
+  if (shelfSelected == null || !shelfIssueInfo(shelfSelected)) shelfSelected = Number(shelfData[0].no);
+  var selected = shelfIssueInfo(shelfSelected) || shelfData[0];
+  root.innerHTML = shelfHeaderHTML()
+    + bookshelfHTML()
+    + '<p class="shelf-hint">책등을 누르면 그 호의 글 목록이 아래에 펼쳐져요</p>'
+    + '<div id="issueDetail">' + issueDetailHTML(selected) + '</div>';
+  bindShelfEvents(root);
+}
+
+function revealDetail(){
+  var el = document.getElementById('issueDetail');
+  if (!el) return;
+  var r = el.getBoundingClientRect();
+  var vh = window.innerHeight || 800;
+  if (r.top > vh * 0.5 || r.top < 8) {
+    var y = Math.max(0, window.pageYOffset + r.top - 10);
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+  }
+}
+
+function bindShelfEvents(root){
+  root.querySelectorAll('[data-book]').forEach(function(btn){
+    btn.onclick = function(){
+      var no = Number(btn.getAttribute('data-book'));
+      shelfSelected = no;
+      openIssues[no] = true;
+      renderShelfView();
+      revealDetail();
+    };
+  });
+  root.querySelectorAll('[data-list-toggle]').forEach(function(btn){
+    btn.onclick = function(){
+      var no = Number(btn.getAttribute('data-list-toggle'));
+      openIssues[no] = !openIssues[no];
+      var detail = root.querySelector('.issue-detail');
+      if (detail) {
+        var body = detail.querySelector('.issue-body');
+        if (body) body.classList.toggle('hidden', !openIssues[no]);
+      }
+      btn.setAttribute('aria-expanded', String(!!openIssues[no]));
+      btn.textContent = openIssues[no] ? '목록 접기' : '목록 보기';
+    };
+  });
+  root.querySelectorAll('[data-continue]').forEach(function(btn){
+    btn.onclick = function(){
+      var no = Number(btn.getAttribute('data-continue'));
+      var iss = shelfIssueInfo(no);
+      if (!iss) return;
+      var pos = nextPositionInIssue(iss);
+      if (!pos) { toast('이 호에는 아직 글이 없어요'); return; }
+      if (iss.dayCount && issueDoneCount(no) >= iss.dayCount) toast('이 호는 모두 필사했어요! ✨');
+      goToPosition(pos);
+    };
+  });
+  root.querySelectorAll('[data-back-shelf]').forEach(function(btn){
+    btn.onclick = function(){
+      var shelfEl = root.querySelector('.bookshelf');
+      try { (shelfEl || root).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { window.scrollTo(0, 0); }
+    };
+  });
+  root.querySelectorAll('[data-art-toggle]').forEach(function(btn){
+    btn.onclick = function(){
+      var k = btn.getAttribute('data-art-toggle');
+      openArticles[k] = !openArticles[k];
+      var row = btn.closest('.art-row');
+      var days = row.querySelector('.art-days');
+      days.classList.toggle('hidden', !openArticles[k]);
+      btn.setAttribute('aria-expanded', String(!!openArticles[k]));
+      var chev = btn.querySelector('.art-chev');
+      if (chev) chev.textContent = openArticles[k] ? '접기' : 'Day 보기';
+    };
+  });
+  root.querySelectorAll('[data-jump-issue]').forEach(function(btn){
+    btn.onclick = function(){
+      goToPosition({
+        issue: Number(btn.getAttribute('data-jump-issue')),
+        articleId: btn.getAttribute('data-jump-art'),
+        day: Number(btn.getAttribute('data-jump-day'))
+      });
+    };
+  });
+}
+
 function renderShelf(){
   var root = document.getElementById('shelfRoot');
   if (!catalog) return;
+  if (shelfData.length) { renderShelfView(); return; }
+  shelfPerRow = (window.innerWidth || 390) < 360 ? 4 : 5;
   root.innerHTML = '<div class="loading"><div class="dots"><i></i><i></i><i></i></div><span>책장을 정리하는 중…</span></div>';
   var list = catalog.issues || [];
   var chain = Promise.resolve();
@@ -841,93 +1204,24 @@ function renderShelf(){
     chain = chain.then(function(){ return ensureIssue(ci.no).then(function(iss){ loaded.push(iss); }); });
   });
   chain.then(function(){
-    var totalArticles = 0, totalDays = 0;
-    loaded.forEach(function(iss){ totalArticles += iss.articles.length; totalDays += iss.dayCount; });
-    var intro = document.getElementById('shelfIntro');
-    intro.textContent = '「' + (catalog.series || '확증과 비평') + '」 ' + loaded.length + '개 호 · ' + totalArticles + '편 · 모두 ' + fmtNum(totalDays) + '일. 읽고 싶은 편과 날을 골라 바로 시작해요.';
-    var html = '';
-    loaded.forEach(function(iss, idx){
-      var pal = idx % ISSUE_PALETTE;
-      var done = issueDoneCount(iss.no);
-      var pct = iss.dayCount ? Math.round(done / iss.dayCount * 100) : 0;
-      var isOpen = !!openIssues[iss.no];
-      html += '<section class="issue-card" data-pal="' + pal + '" data-issue="' + iss.no + '">'
-        + '<button type="button" class="issue-head" data-issue-toggle="' + iss.no + '" aria-expanded="' + isOpen + '">'
-        + '<span class="issue-num">' + iss.no + '호</span>'
-        + '<span class="issue-info"><h3>' + dispTitle(iss.title) + '</h3><p>' + esc([iss.date, iss.articles.length + '편', iss.dayCount + '일'].filter(Boolean).join(' · ')) + '</p></span>'
-        + '<span class="issue-pct">' + pct + '%</span>'
-        + '</button>'
-        + '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-        + '<div class="issue-body' + (isOpen ? '' : ' hidden') + '">';
-      if (!iss.articles.length) {
-        html += '<div class="issue-empty">아직 글이 없어요.</div>';
-      } else {
-        iss.articles.forEach(function(art){
-          var ad = articleDoneCount(iss.no, art.id);
-          var apct = art.days.length ? Math.round(ad / art.days.length * 100) : 0;
-          var aKey = iss.no + ':' + art.id;
-          var aOpen = !!openArticles[aKey];
-          var meta = [art.author, art.days.length + '일', art.chars ? fmtNum(art.chars) + '자' : null].filter(Boolean).join(' · ');
-          html += '<div class="art-row" data-art="' + esc(art.id) + '">'
-            + '<button type="button" class="art-head" data-art-toggle="' + esc(aKey) + '" aria-expanded="' + aOpen + '">'
-            + '<span class="art-no">' + pad2(art.no) + '</span>'
-            + '<span class="art-main"><b>' + dispTitle(art.title) + '</b><small>' + esc(meta) + (ad ? ' · ' + ad + '일 완료' : '') + '</small></span>'
-            + '<span class="art-chev">' + (aOpen ? '접기' : 'Day 보기') + '</span>'
-            + '</button>'
-            + '<div class="bar small"><i style="width:' + apct + '%"></i></div>'
-            + '<div class="art-days' + (aOpen ? '' : ' hidden') + '">'
-            + '<div class="day-grid">';
-          art.days.forEach(function(d){
-            var k = dayKey(iss.no, art.id, d.n);
-            var isDone = !!(state.items[k] && state.items[k].done);
-            var isCur = !!(state.current && Number(state.current.issue) === Number(iss.no) && state.current.articleId === art.id && Number(state.current.day) === d.n);
-            html += '<button type="button" class="day-chip' + (isDone ? ' done' : '') + (isCur ? ' cur' : '') + '" data-jump-issue="' + iss.no + '" data-jump-art="' + esc(art.id) + '" data-jump-day="' + d.n + '" aria-label="' + esc(art.title) + ' Day ' + d.n + (isDone ? ' 완료' : '') + '">' + d.n + '</button>';
-          });
-          html += '</div><div class="day-legend"><span><i></i>아직</span><span class="lg-done"><i></i>완료</span><span>숫자를 누르면 그 날부터 필사해요</span></div>'
-            + '</div></div>';
-        });
-      }
-      html += '</div></section>';
-    });
-    root.innerHTML = html;
-
-    root.querySelectorAll('[data-issue-toggle]').forEach(function(btn){
-      btn.onclick = function(){
-        var no = btn.getAttribute('data-issue-toggle');
-        openIssues[no] = !openIssues[no];
-        var card = btn.closest('.issue-card');
-        var body = card.querySelector('.issue-body');
-        body.classList.toggle('hidden', !openIssues[no]);
-        btn.setAttribute('aria-expanded', String(!!openIssues[no]));
-      };
-    });
-    root.querySelectorAll('[data-art-toggle]').forEach(function(btn){
-      btn.onclick = function(){
-        var k = btn.getAttribute('data-art-toggle');
-        openArticles[k] = !openArticles[k];
-        var row = btn.closest('.art-row');
-        var days = row.querySelector('.art-days');
-        days.classList.toggle('hidden', !openArticles[k]);
-        btn.setAttribute('aria-expanded', String(!!openArticles[k]));
-        var chev = btn.querySelector('.art-chev');
-        if (chev) chev.textContent = openArticles[k] ? '접기' : 'Day 보기';
-      };
-    });
-    root.querySelectorAll('[data-jump-issue]').forEach(function(btn){
-      btn.onclick = function(){
-        goToPosition({
-          issue: Number(btn.getAttribute('data-jump-issue')),
-          articleId: btn.getAttribute('data-jump-art'),
-          day: Number(btn.getAttribute('data-jump-day'))
-        });
-      };
-    });
+    shelfData = loaded;
+    if (!shelfData.length) { root.innerHTML = '<div class="error-box">책장에 꽂힌 책이 아직 없어요.</div>'; return; }
+    renderShelfView();
   }).catch(function(){
     root.innerHTML = '<div class="error-box">책장을 불러오지 못했어요.<br>잠시 뒤 다시 해볼게요.<button type="button" class="btn soft" id="retryShelf">다시 불러오기</button></div>';
     var b = document.getElementById('retryShelf');
-    if (b) b.onclick = function(){ renderShelf(); };
+    if (b) b.onclick = function(){ shelfData = []; renderShelf(); };
   });
 }
+
+window.addEventListener('resize', function(){
+  if (!shelfData.length) return;
+  var per = (window.innerWidth || 390) < 360 ? 4 : 5;
+  if (per === shelfPerRow) return;
+  shelfPerRow = per;
+  var shelfTab = document.getElementById('tab-shelf');
+  if (shelfTab && !shelfTab.classList.contains('hidden')) renderShelfView();
+});
 
 /* ============================================================
    핵심 구절 (✨ 핵심 구절 탭)
