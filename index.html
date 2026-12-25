@@ -236,7 +236,7 @@ h1,h2,h3,p{margin:0}
 
 /* 1호 — 양장본처럼 도톰하게, 금박 띠와 시리즈명을 단 책 */
 .book.first{
-  flex:1.34 1 0;padding:13px 2px 12px;border-radius:8px 8px 3px 3px;
+  flex:1.34 1 0;padding:7px 2px 9px;border-radius:8px 8px 3px 3px;
   background:
     linear-gradient(90deg, rgba(255,255,255,.70) 0%, rgba(255,255,255,.22) 8%, rgba(255,255,255,0) 24%, rgba(0,0,0,0) 70%, rgba(0,0,0,.10) 90%, rgba(0,0,0,.22) 100%),
     linear-gradient(180deg, #9DC3EA 0%, #C3DCF5 25%, #B6D5F1 60%, #8FB6E0 100%);
@@ -246,24 +246,25 @@ h1,h2,h3,p{margin:0}
 .book.first:active{transform:translateY(5px)}
 .book.first.is-selected{box-shadow:0 0 0 2px #FFFDF7, 0 0 0 3.5px rgba(76,118,168,.34), 0 12px 12px -3px rgba(70,50,25,.44), inset 0 1px 0 rgba(255,255,255,.72)}
 .book.first.is-selected:active{transform:translateY(5px)}
-.bk-foil{position:absolute;left:6px;right:6px;height:6px;pointer-events:none;border-radius:2px;
+.bk-foil{position:absolute;left:6px;right:6px;height:4px;pointer-events:none;border-radius:2px;
   border-top:1.5px solid rgba(253,243,208,.95);border-bottom:1.5px solid rgba(253,243,208,.55)}
-.bk-foil.top{top:5px}
-.bk-foil.bot{bottom:5px}
+.bk-foil.top{top:2px}
+.bk-foil.bot{bottom:2px}
 
 .bk-no{position:relative;z-index:1;flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1;
   background:rgba(255,255,255,.80);color:var(--bki);border-radius:999px;padding:3px 6px;white-space:nowrap;
   box-shadow:0 1px 2px rgba(80,60,30,.10)}
 .book.first .bk-no{font-size:10.5px;padding:3px 8px;background:rgba(255,252,242,.94)}
-.bk-titlewrap{flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:2px;margin-top:6px;overflow:hidden}
+.bk-titlewrap{flex:1 1 auto;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:3px;margin-top:6px;overflow:hidden}
 .book.first .bk-titlewrap{margin-top:5px}
-.bk-title{writing-mode:vertical-rl;height:100%;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1.18;letter-spacing:-.01em;white-space:pre;overflow:hidden;text-align:start}
+/* 왼쪽 줄부터 오른쪽 줄로 읽히도록 vertical-lr */
+.bk-title{writing-mode:vertical-lr;height:100%;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1.16;letter-spacing:.01em;white-space:pre;overflow:hidden;text-align:start}
 .book.first .bk-title{font-size:14px;line-height:1.12;letter-spacing:.01em}
 /* 책등 끝의 괄호 묶음 (1)·(2)·(神化) — 세로줄 아래에 가로쓰기 그대로 반듯하게 */
-.bk-titlecol{display:flex;flex-direction:column;align-items:flex-start;min-height:0;max-width:100%}
+.bk-titlecol{display:flex;flex-direction:column;align-items:center;min-height:0;max-width:100%}
 .bk-titlecol .bk-title{height:auto;flex:0 0 auto;overflow:visible}
-.bk-suffix{flex:0 0 auto;writing-mode:horizontal-tb;text-orientation:mixed;font-family:var(--serif);font-weight:700;font-size:12px;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;color:inherit;margin-top:1px}
-.bk-series{writing-mode:vertical-rl;font-family:var(--hand);font-size:8px;line-height:1;letter-spacing:.08em;color:var(--bki);opacity:.72;white-space:nowrap;padding-top:2px}
+.bk-suffix{flex:0 0 auto;align-self:center;writing-mode:horizontal-tb;text-orientation:mixed;font-family:var(--serif);font-weight:700;font-size:12px;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;color:inherit;margin-top:2px;text-align:center}
+.bk-series{writing-mode:vertical-lr;font-family:var(--hand);font-size:8px;line-height:1;letter-spacing:.08em;color:var(--bki);opacity:.72;white-space:nowrap;padding-top:2px}
 .bk-gauge{flex:0 0 auto;width:64%;height:4px;border-radius:99px;background:rgba(255,255,255,.65);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(90,70,40,.06)}
 .bk-gauge i{display:block;height:100%;border-radius:99px;background:var(--bka)}
 .bk-days{flex:0 0 auto;font-family:var(--hand);font-size:8.5px;line-height:1.2;color:var(--bki);opacity:.72;margin-top:3px;white-space:nowrap;letter-spacing:-.01em}
@@ -365,25 +366,29 @@ h1,h2,h3,p{margin:0}
 .hl-count{font-family:var(--hand);font-size:12px;color:var(--sky-ink);font-weight:700;white-space:nowrap}
 .hl-intro{font-family:var(--hand);font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-top:6px}
 .hl-head .bar{margin-top:12px;background:rgba(255,255,255,.7)}
-.hl-filters{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.hl-filters::-webkit-scrollbar{display:none}
-.hl-filter{flex:0 0 auto;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;background:var(--cream-deep);color:var(--ink-soft);white-space:nowrap}
-.hl-filter[aria-selected="true"]{background:var(--sky-deep);color:#fff}
-.hl-filter small{font-family:var(--hand);font-size:10.5px;font-weight:600;opacity:.8;margin-left:3px}
-.hl-card{position:relative;border-radius:var(--r-xl);padding:16px 16px 14px;margin-bottom:12px;background:var(--paper);box-shadow:0 6px 20px rgba(130,105,70,.06);overflow:hidden}
-.hl-card[data-pal="0"]{--hl-ink:#4C76A8;--hl-chip:#E3EFFC;--hl-soft:#F2F8FE}
-.hl-card[data-pal="1"]{--hl-ink:#96743E;--hl-chip:#FBEFD6;--hl-soft:#FDF7EA}
-.hl-card[data-pal="2"]{--hl-ink:#A6655C;--hl-chip:#FAE3DE;--hl-soft:#FDF3F0}
-.hl-card[data-pal="3"]{--hl-ink:#4F7C61;--hl-chip:#E2F0E6;--hl-soft:#F2FAF5}
-.hl-top{display:flex;align-items:flex-start;gap:8px}
-.hl-issue{flex:0 0 auto;background:var(--hl-chip);color:var(--hl-ink);font-weight:800;font-size:11.5px;border-radius:999px;padding:5px 10px;line-height:1.2;margin-top:1px}
-.hl-topic{flex:1;min-width:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
-.hl-done-tag{display:none;flex:0 0 auto;background:var(--sky-soft);color:var(--sky-ink);font-size:10.5px;font-weight:800;border-radius:999px;padding:5px 9px;line-height:1.2;margin-top:1px}
-.hl-card.done .hl-done-tag{display:inline-flex}
-.hl-quote{margin:11px 0 0;background:var(--hl-soft);border-radius:var(--r-lg);padding:13px 15px 14px;font-family:var(--serif);font-size:16px;line-height:1.9;color:#3F372F;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.hl-filters{display:none}
+.hl-list{display:flex;flex-direction:column;gap:7px}
+.hl-item{position:relative;border-radius:18px;background:var(--paper);box-shadow:0 4px 14px rgba(130,105,70,.05);overflow:hidden}
+.hl-item[data-pal="0"]{--hl-ink:#4C76A8;--hl-chip:#E3EFFC;--hl-soft:#F2F8FE}
+.hl-item[data-pal="1"]{--hl-ink:#96743E;--hl-chip:#FBEFD6;--hl-soft:#FDF7EA}
+.hl-item[data-pal="2"]{--hl-ink:#A6655C;--hl-chip:#FAE3DE;--hl-soft:#FDF3F0}
+.hl-item[data-pal="3"]{--hl-ink:#4F7C61;--hl-chip:#E2F0E6;--hl-soft:#F2FAF5}
+.hl-row{display:flex;align-items:center;gap:0;padding:3px 5px 3px 5px}
+.hl-check{flex:0 0 auto;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.hl-check span{width:21px;height:21px;border-radius:7px;background:#fff;box-shadow:0 0 0 1.5px rgba(120,105,85,.22) inset;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:transparent;line-height:1}
+.hl-item.done .hl-check span{background:var(--sky-deep);color:#fff;box-shadow:none}
+.hl-title-btn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:10px 7px 10px 3px;text-align:left}
+.hl-title{flex:1;min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.42;color:#3F372F;word-break:keep-all;overflow-wrap:anywhere}
+.hl-item.done .hl-title{color:var(--ink-soft)}
+.hl-chev{flex:0 0 auto;font-size:11px;line-height:1;color:var(--muted);transition:transform .18s ease}
+.hl-item.open .hl-chev{transform:rotate(180deg)}
+.hl-item.open{box-shadow:0 8px 22px rgba(130,105,70,.10)}
+.hl-item:not(.open) .hl-body{display:none}
+.hl-body{border-top:1px solid rgba(150,130,100,.12);padding:13px 14px 14px;background:linear-gradient(180deg, var(--hl-soft), rgba(255,255,255,0) 78%)}
+.hl-quote{margin:0;font-family:var(--serif);font-size:16px;line-height:1.9;color:#3F372F;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
 .hl-quote::before{content:"“";display:block;font-family:var(--serif);font-size:26px;line-height:.9;color:var(--hl-ink);opacity:.55;margin-bottom:4px}
 .hl-meta{margin-top:10px;font-size:11.5px;color:var(--ink-soft);line-height:1.55}
-.hl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+.hl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;min-height:36px}
 .hl-done-btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;background:var(--cream-deep);color:var(--ink-soft)}
 .hl-done-btn .hl-box{width:19px;height:19px;border-radius:7px;background:#fff;box-shadow:0 0 0 1.5px rgba(120,105,85,.18) inset;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:transparent;line-height:1}
 .hl-done-btn[aria-pressed="true"]{background:var(--sky-deep);color:#fff}
@@ -471,11 +476,10 @@ h1,h2,h3,p{margin:0}
     <section id="tab-highlights" class="hidden" aria-label="핵심 구절">
       <div class="hl-head">
         <div class="hl-head-top"><h2>✨ 핵심 구절</h2><span class="hl-count" id="hlCount"></span></div>
-        <p class="hl-intro">「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회·믿는 이들을 압축한 문단만 권마다 네 개씩 골라 모두 80개를 모았어요. 공책에 옮겨 적은 구절은 아래에서 체크해 두세요.</p>
+        <p class="hl-intro" id="hlIntro">「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회·믿는 이들을 압축한 문단을 권마다 서른 개씩 골라 모두 600개를 모았어요. 제목을 누르면 원문이 펼쳐지고, 공책에 옮겨 적은 구절은 체크해 두세요.</p>
         <div class="bar"><i id="hlBar" style="width:0%"></i></div>
       </div>
-      <div class="hl-filters" id="hlFilters" role="tablist" aria-label="호별 필터"></div>
-      <div id="hlRoot"></div>
+      <div id="hlRoot" class="hl-list"></div>
     </section>
   </main>
 </div>
@@ -567,7 +571,7 @@ var activeTab = 'today';
 var activeMode = 'books'; // 'books' = 📚 호별 필사 / 'highlights' = ✨ 핵심 구절
 var hlAll = null;
 var hlById = {};
-var hlFilter = 'all';
+var hlOpen = {};
 var hlLoadPromise = null;
 var hlState = loadHlState();
 
@@ -1310,22 +1314,38 @@ function updateHlProgress(){
   if (el) el.textContent = '필사 완료 ' + done + ' / ' + total;
   var bar = document.getElementById('hlBar');
   if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  var intro = document.getElementById('hlIntro');
+  if (intro && total) intro.textContent = '「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회·믿는 이들을 압축한 문단을 권마다 서른 개씩 골라 모두 ' + total + '개를 모았어요. 제목을 누르면 원문이 펼쳐지고, 공책에 옮겨 적은 구절은 체크해 두세요.';
 }
 function hlBadge(no){
   var info = catalogIssueInfo(no);
   return (info && info.badge) ? info.badge : (no + '호');
 }
-function hlCardHTML(h){
+function hlItemHTML(h){
   var pal = (Number(h.issue) - 1) % ISSUE_PALETTE;
+  var isDone = hlIsDone(h.id);
+  var open = !!hlOpen[h.id];
+  return '<article class="hl-item' + (isDone ? ' done' : '') + (open ? ' open' : '') + '" data-hl-id="' + esc(h.id) + '" data-pal="' + pal + '">'
+    + '<div class="hl-row">'
+    + '<button type="button" class="hl-check" data-hl-toggle="' + esc(h.id) + '" aria-pressed="' + isDone + '" aria-label="' + esc(h.topic) + ' 필사 완료 체크"><span aria-hidden="true">✓</span></button>'
+    + '<button type="button" class="hl-title-btn" data-hl-open="' + esc(h.id) + '" aria-expanded="' + open + '" aria-controls="hlb-' + esc(h.id) + '"><span class="hl-title">' + esc(h.topic) + '</span><span class="hl-chev" aria-hidden="true">▾</span></button>'
+    + '</div>'
+    + (open ? hlBodyHTML(h) : '')
+    + '</article>';
+}
+function hlBodyHTML(h){
   var d = hlState.done[h.id];
   var isDone = !!(d && d.done);
-  return '<article class="hl-card' + (isDone ? ' done' : '') + '" data-hl-id="' + esc(h.id) + '" data-hl-issue="' + esc(h.issue) + '" data-pal="' + pal + '">'
-    + '<div class="hl-top"><span class="hl-issue">' + esc(hlBadge(Number(h.issue))) + '</span><span class="hl-topic">' + esc(h.topic) + '</span><span class="hl-done-tag">✓ 필사 완료</span></div>'
+  var parts = [esc(hlBadge(Number(h.issue)))];
+  if (h.issueTitle) parts.push(esc(h.issueTitle));
+  if (h.articleTitle) parts.push(dispTitle(h.articleTitle));
+  if (h.author) parts.push(esc(h.author));
+  if (h.day) parts.push('Day ' + esc(h.day));
+  return '<div class="hl-body" id="hlb-' + esc(h.id) + '">'
     + '<blockquote class="hl-quote">' + esc(h.text) + '</blockquote>'
-    + '<div class="hl-meta">' + esc(h.issueTitle || '') + ' · ' + dispTitle(h.articleTitle || '') + (h.author ? ' · ' + esc(h.author) : '') + '</div>'
-    + '<div class="hl-foot"><button type="button" class="hl-done-btn" data-hl-toggle="' + esc(h.id) + '" aria-pressed="' + isDone + '"><span class="hl-box">✓</span><span>공책 필사 완료</span></button>'
-    + (isDone && d.date ? '<span class="hl-date">' + esc(prettyDate(d.date)) + ' 완료</span>' : '')
-    + '</div></article>';
+    + '<div class="hl-meta">' + parts.join(' · ') + '</div>'
+    + '<div class="hl-foot"><button type="button" class="hl-done-btn" data-hl-toggle="' + esc(h.id) + '" aria-pressed="' + isDone + '"><span class="hl-box" aria-hidden="true">✓</span><span class="hl-done-label">' + (isDone ? '필사 완료됨' : '공책 필사 완료') + '</span></button>'
+    + '<span class="hl-date">' + (isDone && d.date ? esc(prettyDate(d.date)) + ' 완료' : '') + '</span></div></div>';
 }
 function toggleHlDone(id){
   var h = hlById[id];
@@ -1349,32 +1369,44 @@ function toggleHlDone(id){
     saveHlState();
     toast('공책 필사 완료! ✨');
   }
-  var card = document.querySelector('.hl-card[data-hl-id="' + id + '"]');
-  if (card) {
-    var tmp = document.createElement('div');
-    tmp.innerHTML = hlCardHTML(h);
-    card.parentNode.replaceChild(tmp.firstChild, card);
-    var btn = document.querySelector('.hl-card[data-hl-id="' + id + '"] [data-hl-toggle]');
-    if (btn) btn.onclick = function(){ toggleHlDone(id); };
+  var isDone = hlIsDone(id);
+  var item = document.querySelector('.hl-item[data-hl-id="' + id + '"]');
+  if (item) {
+    item.classList.toggle('done', isDone);
+    var btns = item.querySelectorAll('[data-hl-toggle]');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(isDone));
+    var label = item.querySelector('.hl-done-label');
+    if (label) label.textContent = isDone ? '필사 완료됨' : '공책 필사 완료';
+    var date = item.querySelector('.hl-date');
+    if (date) date.textContent = (isDone && hlState.done[id].date) ? prettyDate(hlState.done[id].date) + ' 완료' : '';
   }
   updateHlProgress();
 }
-function renderHlFilters(){
-  var wrap = document.getElementById('hlFilters');
-  if (!wrap) return;
-  var counts = {};
-  hlAll.forEach(function(h){ counts[h.issue] = (counts[h.issue] || 0) + 1; });
-  var nos = Object.keys(counts).map(Number).sort(function(a, b){ return a - b; });
-  var html = '<button type="button" class="hl-filter" role="tab" data-hl-filter="all" aria-selected="' + (hlFilter === 'all') + '">전체<small>' + hlAll.length + '</small></button>';
-  nos.forEach(function(no){
-    html += '<button type="button" class="hl-filter" role="tab" data-hl-filter="' + no + '" aria-selected="' + (String(hlFilter) === String(no)) + '">' + esc(hlBadge(no)) + '<small>' + counts[no] + '</small></button>';
-  });
-  wrap.innerHTML = html;
-  wrap.querySelectorAll('[data-hl-filter]').forEach(function(btn){
-    btn.onclick = function(){
-      hlFilter = btn.getAttribute('data-hl-filter');
-      renderHighlights();
-    };
+function openHlItem(id){
+  var h = hlById[id];
+  if (!h) return;
+  var item = document.querySelector('.hl-item[data-hl-id="' + id + '"]');
+  if (!item) return;
+  var willOpen = !hlOpen[id];
+  if (willOpen) {
+    hlOpen[id] = true;
+    item.classList.add('open');
+    if (!item.querySelector('.hl-body')) item.insertAdjacentHTML('beforeend', hlBodyHTML(h));
+  } else {
+    delete hlOpen[id];
+    item.classList.remove('open');
+  }
+  var btn = item.querySelector('[data-hl-open]');
+  if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+}
+function bindHlRoot(root){
+  if (root.getAttribute('data-bound') === '1') return;
+  root.setAttribute('data-bound', '1');
+  root.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-hl-toggle],[data-hl-open]') : null;
+    if (!t || !root.contains(t)) return;
+    if (t.hasAttribute('data-hl-toggle')) toggleHlDone(t.getAttribute('data-hl-toggle'));
+    else openHlItem(t.getAttribute('data-hl-open'));
   });
 }
 function renderHighlights(){
@@ -1390,19 +1422,15 @@ function renderHighlights(){
     });
     return;
   }
-  renderHlFilters();
-  var list = hlAll.filter(function(h){ return hlFilter === 'all' || Number(h.issue) === Number(hlFilter); });
-  if (!list.length) {
-    root.innerHTML = '<div class="hl-empty">이 호의 핵심 구절이 아직 없어요.</div>';
+  if (!hlAll.length) {
+    root.innerHTML = '<div class="hl-empty">핵심 구절이 아직 없어요.</div>';
     updateHlProgress();
     return;
   }
+  bindHlRoot(root);
   var html = '';
-  list.forEach(function(h){ html += hlCardHTML(h); });
+  for (var i = 0; i < hlAll.length; i++) html += hlItemHTML(hlAll[i]);
   root.innerHTML = html;
-  root.querySelectorAll('[data-hl-toggle]').forEach(function(btn){
-    btn.onclick = function(){ toggleHlDone(btn.getAttribute('data-hl-toggle')); };
-  });
   updateHlProgress();
 }
 
