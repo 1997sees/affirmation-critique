@@ -259,7 +259,10 @@ h1,h2,h3,p{margin:0}
 .book.first .bk-titlewrap{margin-top:5px}
 .bk-title{writing-mode:vertical-rl;height:100%;font-family:var(--serif);font-size:12px;font-weight:700;line-height:1.18;letter-spacing:-.01em;white-space:pre;overflow:hidden;text-align:start}
 .book.first .bk-title{font-size:14px;line-height:1.12;letter-spacing:.01em}
-.bk-upr{text-orientation:upright}
+/* 책등 끝의 괄호 묶음 (1)·(2)·(神化) — 세로줄 아래에 가로쓰기 그대로 반듯하게 */
+.bk-titlecol{display:flex;flex-direction:column;align-items:flex-start;min-height:0;max-width:100%}
+.bk-titlecol .bk-title{height:auto;flex:0 0 auto;overflow:visible}
+.bk-suffix{flex:0 0 auto;writing-mode:horizontal-tb;text-orientation:mixed;font-family:var(--serif);font-weight:700;font-size:12px;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;color:inherit;margin-top:1px}
 .bk-series{writing-mode:vertical-rl;font-family:var(--hand);font-size:8px;line-height:1;letter-spacing:.08em;color:var(--bki);opacity:.72;white-space:nowrap;padding-top:2px}
 .bk-gauge{flex:0 0 auto;width:64%;height:4px;border-radius:99px;background:rgba(255,255,255,.65);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(90,70,40,.06)}
 .bk-gauge i{display:block;height:100%;border-radius:99px;background:var(--bka)}
@@ -468,7 +471,7 @@ h1,h2,h3,p{margin:0}
     <section id="tab-highlights" class="hidden" aria-label="핵심 구절">
       <div class="hl-head">
         <div class="hl-head-top"><h2>✨ 핵심 구절</h2><span class="hl-count" id="hlCount"></span></div>
-        <p class="hl-intro">「확증과 비평」 1~15호 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회를 압축한 문단만 호마다 네 개씩 골라 모았어요. 공책에 옮겨 적은 구절은 아래에서 체크해 두세요.</p>
+        <p class="hl-intro">「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회·믿는 이들을 압축한 문단만 권마다 네 개씩 골라 모두 80개를 모았어요. 공책에 옮겨 적은 구절은 아래에서 체크해 두세요.</p>
         <div class="bar"><i id="hlBar" style="width:0%"></i></div>
       </div>
       <div class="hl-filters" id="hlFilters" role="tablist" aria-label="호별 필터"></div>
@@ -979,8 +982,16 @@ var shelfPerRow = 5;
 function bookTone(no){ return BOOK_TONES[(Math.max(1, Number(no)) - 1) % BOOK_TONES.length]; }
 function bookHeight(no){ return BOOK_HEIGHTS[(Math.max(1, Number(no)) - 1) % BOOK_HEIGHTS.length]; }
 function bookShort(no, fallback){ return BOOK_SHORT[Number(no)] || fallback || ''; }
+function spineTitleParts(short){
+  var s = String(short == null ? '' : short);
+  var m = s.match(/^([\s\S]*?)\s*((?:\([^()]+\))+)\s*$/);
+  if (m && m[1]) return { main: m[1], suffix: m[2] };
+  return { main: s, suffix: '' };
+}
 function spineTitleHTML(short){
-  return esc(short).replace(/\((\d+)\)/g, '(<span class="bk-upr">$1</span>)');
+  var p = spineTitleParts(short);
+  if (!p.suffix) return '<span class="bk-title">' + esc(p.main) + '</span>';
+  return '<span class="bk-titlecol"><span class="bk-title">' + esc(p.main) + '</span><span class="bk-suffix">' + esc(p.suffix) + '</span></span>';
 }
 function shelfIssueInfo(no){
   for (var i = 0; i < shelfData.length; i++) if (Number(shelfData[i].no) === Number(no)) return shelfData[i];
@@ -1006,7 +1017,7 @@ function bookHTML(iss){
   html += '<span class="bk-no">' + esc(badge) + '</span>'
     + '<span class="bk-titlewrap">'
     + (seriesMark ? '<span class="bk-series" aria-hidden="true">' + esc(seriesMark) + '</span>' : '')
-    + '<span class="bk-title">' + spineTitleHTML(short) + '</span></span>'
+    + spineTitleHTML(short) + '</span>'
     + '<span class="bk-gauge" aria-hidden="true"><i style="width:' + pct + '%"></i></span>'
     + '<span class="bk-days" aria-hidden="true">' + done + '/' + iss.dayCount + (isFirst ? '일' : '') + '</span>';
   if (isFirst) html += '<span class="bk-foil bot" aria-hidden="true"></span>';
@@ -1300,12 +1311,16 @@ function updateHlProgress(){
   var bar = document.getElementById('hlBar');
   if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
 }
+function hlBadge(no){
+  var info = catalogIssueInfo(no);
+  return (info && info.badge) ? info.badge : (no + '호');
+}
 function hlCardHTML(h){
   var pal = (Number(h.issue) - 1) % ISSUE_PALETTE;
   var d = hlState.done[h.id];
   var isDone = !!(d && d.done);
   return '<article class="hl-card' + (isDone ? ' done' : '') + '" data-hl-id="' + esc(h.id) + '" data-hl-issue="' + esc(h.issue) + '" data-pal="' + pal + '">'
-    + '<div class="hl-top"><span class="hl-issue">' + esc(h.issue) + '호</span><span class="hl-topic">' + esc(h.topic) + '</span><span class="hl-done-tag">✓ 필사 완료</span></div>'
+    + '<div class="hl-top"><span class="hl-issue">' + esc(hlBadge(Number(h.issue))) + '</span><span class="hl-topic">' + esc(h.topic) + '</span><span class="hl-done-tag">✓ 필사 완료</span></div>'
     + '<blockquote class="hl-quote">' + esc(h.text) + '</blockquote>'
     + '<div class="hl-meta">' + esc(h.issueTitle || '') + ' · ' + dispTitle(h.articleTitle || '') + (h.author ? ' · ' + esc(h.author) : '') + '</div>'
     + '<div class="hl-foot"><button type="button" class="hl-done-btn" data-hl-toggle="' + esc(h.id) + '" aria-pressed="' + isDone + '"><span class="hl-box">✓</span><span>공책 필사 완료</span></button>'
@@ -1352,7 +1367,7 @@ function renderHlFilters(){
   var nos = Object.keys(counts).map(Number).sort(function(a, b){ return a - b; });
   var html = '<button type="button" class="hl-filter" role="tab" data-hl-filter="all" aria-selected="' + (hlFilter === 'all') + '">전체<small>' + hlAll.length + '</small></button>';
   nos.forEach(function(no){
-    html += '<button type="button" class="hl-filter" role="tab" data-hl-filter="' + no + '" aria-selected="' + (String(hlFilter) === String(no)) + '">' + no + '호<small>' + counts[no] + '</small></button>';
+    html += '<button type="button" class="hl-filter" role="tab" data-hl-filter="' + no + '" aria-selected="' + (String(hlFilter) === String(no)) + '">' + esc(hlBadge(no)) + '<small>' + counts[no] + '</small></button>';
   });
   wrap.innerHTML = html;
   wrap.querySelectorAll('[data-hl-filter]').forEach(function(btn){
