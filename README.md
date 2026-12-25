@@ -1,12 +1,13 @@
-# 확증과 비평 · 하루하루 필사
+# 말씀 필사 · 하루하루 필사
 
-「확증과 비평」 1~15호(128편·1,734일)를 하루 한 조각씩(약 950~1,250자, 문단 경계 유지) 공책에 옮겨 적는
-아이폰 홈 화면용 독립 웹앱입니다. GitHub Pages: <https://1997sees.github.io/affirmation-critique/>
+「확증과 비평」 1~15호(128편·1,734일)와 『믿는이들』(신약의 결론 제01~20장, 주제별 별1~별5 5권·20편·179일)을
+하루 한 조각씩(약 950~1,250자, 문단 경계 유지) 공책에 옮겨 적는 아이폰 홈 화면용 독립 웹앱입니다.
+모두 20권·148편·1,913일. GitHub Pages: <https://1997sees.github.io/affirmation-critique/>
 
 ## 쓰는 법
 - **상단 전환 탭**: `📚 호별 필사`(오늘의 필사·책장·필사 기록)와 `✨ 핵심 구절`을 오갑니다.
 - **오늘의 필사**: 오늘 Day 원문을 읽고, 공책에 다 옮겨 적은 뒤 **"오늘 공책 필사 완료"** 버튼으로 완료를 남깁니다. 완료된 날은 같은 버튼(완료 취소)으로 되돌릴 수 있고, 날짜별 완료 기록·연속 일수·누적 글자 수가 자동으로 쌓입니다. (화면 안에 직접 타이핑하는 필기란은 없습니다.)
-- **책장**: 1~15호 128편의 진도율과 Day 목록. 원하는 편·Day를 눌러 바로 시작.
+- **책장**: 1~15호 + 「믿는이들」 별1~별5(4단 선반, 20권 148편)의 진도율과 Day 목록. 원하는 편·Day를 눌러 바로 시작.
 - **✨ 핵심 구절**: 1~15호 본문에서 고른 핵심 문단 60개(호당 4개). 호별 필터(전체 / 1호~15호)로 골라 읽고, 구절마다 **"공책 필사 완료"** 체크를 남길 수 있습니다.
 - **필사 기록**: 누적 일수·연속 일수·총 글자 수, 날짜별 완료 기록 모아보기, JSON 내보내기/가져오기.
 - 기록은 기기의 `localStorage`에만 저장됩니다 — 하루 필사 기록은 `affirmation_critique_transcribe_v1`, 핵심 구절 완료 체크는 `affirmation_critique_highlights_v1`.
@@ -17,12 +18,13 @@
 index.html           앱 전체 (HTML/CSS/JS 한 파일)
 manifest.json        홈 화면 추가용 PWA 매니페스트
 apple-touch-icon.png 180×180 / icon-192.png / icon-512.png / favicon.png
-data/catalog.json    호수 목록 — 새 호를 추가할 때 여기에 한 줄만 더하면 책장에 자동으로 뜹니다.
-data/issue_01.json ~ issue_15.json
+data/catalog.json    책 목록 — 새 책을 추가할 때 여기에 한 줄만 더하면 책장에 자동으로 뜹니다.
+data/issue_01.json ~ issue_15.json   확증과 비평 1~15호
+data/issue_16.json ~ issue_20.json   믿는이들 별1~별5 (제01~20장, series/badge/chapters 필드)
 data/highlights.json ✨ 핵심 구절 60개 (issue, issueTitle, articleId, articleTitle, author, day, topic, text)
 ```
 
-## 16호 이후 추가 방법
+## 새 책 추가 방법 (`work_ac/build_mideul.py` 참고)
 1. `work_ac` 정제 스크립트(`build_app_data.py`)를 돌려 `data/issue_16.json`을 만듭니다(1호·4호는 blocks, 나머지는 paragraphs 스키마).
 2. `data/catalog.json`의 `issues` 배열에 `{ "no": 16, "file": "data/issue_16.json", "title": "...", "date": "...", "articleCount": ..., "dayCount": ..., "chars": ... }`를 추가합니다.
 3. `work_ac/build_highlights.py`의 `SEL`에 새 호의 핵심 구절 3~4개를 (호, 편 id, 문단 시작 접두어, 한 줄 주제)로 더해 `data/highlights.json`을 다시 만듭니다.
