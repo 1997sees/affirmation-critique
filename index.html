@@ -396,6 +396,30 @@ h1,h2,h3,p{margin:0}
 .hl-date{font-family:var(--hand);font-size:11px;color:var(--ink-soft);white-space:nowrap}
 .hl-empty{background:var(--paper);border-radius:var(--r-xl);padding:26px 20px;text-align:center;font-family:var(--hand);font-size:14px;color:var(--ink-soft);line-height:1.7}
 
+/* ---------- 랜덤 핵심 구절 카드 (홈 맨 위 · 책장 바로 위) ---------- */
+.rv-sec{margin:0 0 12px}
+.rv-card{position:relative;border-radius:24px;padding:12px 15px 10px;background:linear-gradient(150deg,#EEF5FD 0%,#E2EEFC 48%,#FBF5E8 128%);box-shadow:0 8px 20px rgba(130,105,70,.07);overflow:hidden}
+.rv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rv-label{font-family:var(--hand);font-size:11.5px;font-weight:700;color:var(--sky-ink);letter-spacing:.03em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rv-spark{font-size:10px;color:var(--sky-deep);line-height:1}
+.rv-shuffle{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.82);color:var(--sky-ink);border-radius:999px;padding:5px 10px 5px 8px;font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 2px 6px rgba(120,105,85,.06)}
+.rv-shuffle:active{transform:scale(.96)}
+.rv-shuffle svg{width:12px;height:12px;display:block}
+.rv-shuffle.spin svg{animation:rvspin .4s ease}
+@keyframes rvspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.rv-quote-btn{display:block;width:100%;text-align:left;padding:7px 0 0}
+.rv-quote-btn.rv-swap{animation:rvfade .22s ease}
+@keyframes rvfade{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.rv-topic{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--sky-ink)}
+.rv-quote{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-family:var(--serif);font-size:14.5px;line-height:1.72;color:#3F372F;letter-spacing:-.004em;word-break:keep-all;overflow-wrap:anywhere}
+.rv-card.open .rv-quote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.rv-more{display:none;margin-top:4px;font-family:var(--hand);font-size:11px;color:var(--muted);text-align:right;line-height:1.3}
+.rv-card.can-open .rv-more{display:block}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(120,105,85,.16)}
+.rv-src{flex:1;min-width:0;font-size:11px;color:var(--ink-soft);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--sky-ink);white-space:nowrap;padding:3px 0}
+.rv-go:active{opacity:.6}
+
 /* ---------- tabbar ---------- */
 .tabbar{
   position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));
@@ -453,6 +477,25 @@ h1,h2,h3,p{margin:0}
     <button type="button" id="modeBtnBooks" role="tab" aria-selected="true">📚 호별 필사</button>
     <button type="button" id="modeBtnHighlights" role="tab" aria-selected="false">✨ 핵심 구절</button>
   </div>
+
+  <!-- 랜덤 핵심 구절 — 홈 맨 위(책장 바로 위), 열 때마다 600개 중 진짜 랜덤 -->
+  <section id="rvSec" class="rv-sec hidden" aria-label="랜덤 핵심 구절">
+    <article class="rv-card" id="rvCard">
+      <div class="rv-top">
+        <span class="rv-label"><span class="rv-spark" aria-hidden="true">✦</span>랜덤 핵심 구절</span>
+        <button type="button" class="rv-shuffle" id="rvShuffle" aria-label="다른 핵심 구절 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.6 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>다른 구절</button>
+      </div>
+      <button type="button" class="rv-quote-btn" id="rvQuoteBtn" aria-expanded="false" aria-controls="rvQuote">
+        <span class="rv-topic" id="rvTopic"></span>
+        <span class="rv-quote" id="rvQuote"></span>
+        <span class="rv-more" id="rvMore" aria-hidden="true">더 보기 ▾</span>
+      </button>
+      <div class="rv-foot">
+        <span class="rv-src" id="rvSrc"></span>
+        <button type="button" class="rv-go" id="rvGo">보러 가기 →</button>
+      </div>
+    </article>
+  </section>
 
   <main>
     <!-- 오늘의 필사 -->
@@ -688,6 +731,7 @@ function switchTab(name){
   document.getElementById('tabBtnToday').setAttribute('aria-selected', String(name === 'today'));
   document.getElementById('tabBtnShelf').setAttribute('aria-selected', String(name === 'shelf'));
   document.getElementById('tabBtnRecord').setAttribute('aria-selected', String(name === 'record'));
+  updateRandomVerseVis();
   if (!books) return;
   if (name === 'today') renderToday();
   if (name === 'shelf') renderShelf();
@@ -712,6 +756,7 @@ function setMode(mode){
     });
     renderHighlights();
   }
+  updateRandomVerseVis();
   window.scrollTo(0, 0);
 }
 
@@ -1435,6 +1480,121 @@ function renderHighlights(){
 }
 
 /* ============================================================
+   랜덤 핵심 구절 카드 — 홈 맨 위 · 책장 바로 위 (600개 중 진짜 랜덤)
+   ============================================================ */
+var rvCurrent = null;
+
+function rvIssueLabel(h){
+  var info = catalog ? catalogIssueInfo(h.issue) : null;
+  if (info && info.series && info.badge) return info.series + ' ' + info.badge;
+  if (info && info.badge) return info.badge;
+  return h.issue + '호';
+}
+function rvSourceText(h){
+  var info = catalog ? catalogIssueInfo(h.issue) : null;
+  var parts = [rvIssueLabel(h)];
+  var it = String(h.issueTitle || '');
+  if (info && info.series && it.indexOf(info.series) === 0) {
+    it = it.slice(info.series.length).replace(/^\s*[·\-—]\s*/, '');
+  }
+  if (it) parts.push(it);
+  if (h.articleTitle) parts.push(h.articleTitle);
+  return parts.join(' · ');
+}
+function pickRandomVerse(avoidId){
+  if (!hlAll || !hlAll.length) return null;
+  var idx = Math.floor(Math.random() * hlAll.length);
+  if (avoidId && hlAll.length > 1) {
+    var guard = 0;
+    while (hlAll[idx].id === avoidId && guard++ < 12) idx = Math.floor(Math.random() * hlAll.length);
+    if (hlAll[idx].id === avoidId) idx = (idx + 1) % hlAll.length;
+  }
+  return hlAll[idx];
+}
+function updateRandomVerseVis(){
+  var sec = document.getElementById('rvSec');
+  if (!sec) return;
+  var show = (activeMode === 'books') && activeTab !== 'record';
+  sec.classList.toggle('hidden', !show);
+}
+function rvMeasureCard(){
+  var card = document.getElementById('rvCard');
+  var q = document.getElementById('rvQuote');
+  var btn = document.getElementById('rvQuoteBtn');
+  if (!card || !q || !btn || !rvCurrent) return;
+  var wasOpen = card.classList.contains('open');
+  card.classList.remove('open');
+  var collapsed = q.clientHeight;
+  card.classList.add('open');
+  var full = q.clientHeight;
+  card.classList.remove('open');
+  var canOpen = full > collapsed + 2;
+  card.classList.toggle('can-open', canOpen);
+  if (wasOpen && canOpen) {
+    card.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    document.getElementById('rvMore').textContent = '접기 ▴';
+  } else {
+    btn.setAttribute('aria-expanded', 'false');
+    document.getElementById('rvMore').textContent = '더 보기 ▾';
+  }
+}
+function renderRandomVerse(h, animate){
+  if (!h) return;
+  var card = document.getElementById('rvCard');
+  var btn = document.getElementById('rvQuoteBtn');
+  var srcText = rvSourceText(h);
+  rvCurrent = h;
+  document.getElementById('rvTopic').textContent = h.topic || '';
+  document.getElementById('rvQuote').textContent = h.text || '';
+  var src = document.getElementById('rvSrc');
+  src.textContent = srcText;
+  src.title = srcText;
+  card.classList.remove('open', 'can-open');
+  btn.setAttribute('aria-expanded', 'false');
+  document.getElementById('rvMore').textContent = '더 보기 ▾';
+  rvMeasureCard();
+  var sec = document.getElementById('rvSec');
+  sec.classList.remove('hidden');
+  updateRandomVerseVis();
+  if (animate) {
+    btn.classList.remove('rv-swap');
+    void btn.offsetWidth;
+    btn.classList.add('rv-swap');
+  }
+}
+function shuffleRandomVerse(){
+  if (!hlAll || !hlAll.length) return;
+  renderRandomVerse(pickRandomVerse(rvCurrent ? rvCurrent.id : null), true);
+  var b = document.getElementById('rvShuffle');
+  b.classList.remove('spin');
+  void b.offsetWidth;
+  b.classList.add('spin');
+}
+function toggleRandomVerseExpanded(){
+  var card = document.getElementById('rvCard');
+  if (!card.classList.contains('can-open')) return;
+  var open = card.classList.toggle('open');
+  document.getElementById('rvQuoteBtn').setAttribute('aria-expanded', String(open));
+  document.getElementById('rvMore').textContent = open ? '접기 ▴' : '더 보기 ▾';
+}
+function openRandomVerseInHighlights(){
+  var h = rvCurrent;
+  if (!h) return;
+  hlOpen[h.id] = true;
+  setMode('highlights');
+  var item = document.querySelector('.hl-item[data-hl-id="' + h.id + '"]');
+  if (!item) return;
+  if (!item.querySelector('.hl-body')) openHlItem(h.id);
+  var btn = item.querySelector('[data-hl-open]');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+  setTimeout(function(){
+    try { item.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { item.scrollIntoView(); }
+  }, 70);
+}
+
+/* ============================================================
    필사 기록
    ============================================================ */
 function renderRecord(){
@@ -1549,13 +1709,23 @@ function boot(){
   document.getElementById('modeBtnBooks').onclick = function(){ if (activeMode !== 'books') setMode('books'); };
   document.getElementById('modeBtnHighlights').onclick = function(){ if (activeMode !== 'highlights') setMode('highlights'); };
 
-  loadCatalog().then(function(){
+  document.getElementById('rvShuffle').onclick = shuffleRandomVerse;
+  document.getElementById('rvQuoteBtn').onclick = toggleRandomVerseExpanded;
+  document.getElementById('rvGo').onclick = openRandomVerseInHighlights;
+
+  var catP = loadCatalog();
+  catP.then(function(){
     renderToday();
   }).catch(function(){
     document.getElementById('todayRoot').innerHTML = '<div class="error-box">책을 불러오지 못했어요.<br>인터넷 연결을 확인하고 다시 시도해 주세요.<button type="button" class="btn soft" id="retryBoot">다시 불러오기</button></div>';
     var b = document.getElementById('retryBoot');
     if (b) b.onclick = function(){ boot(); };
   });
+  // 홈 맨 위 랜덤 핵심 구절 — 열 때마다 Math.random()으로 600개 중 하나를 새로 고른다
+  catP.then(function(){ return ensureHighlights(); }).then(function(){
+    renderRandomVerse(pickRandomVerse(null), false);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ rvMeasureCard(); });
+  }).catch(function(){});
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
