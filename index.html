@@ -396,7 +396,7 @@ h1,h2,h3,p{margin:0}
 .hl-date{font-family:var(--hand);font-size:11px;color:var(--ink-soft);white-space:nowrap}
 .hl-empty{background:var(--paper);border-radius:var(--r-xl);padding:26px 20px;text-align:center;font-family:var(--hand);font-size:14px;color:var(--ink-soft);line-height:1.7}
 
-/* ---------- 랜덤 핵심 구절 카드 (홈 맨 위 · 책장 바로 위) ---------- */
+/* ---------- 오늘의 말씀 카드 (홈 맨 위 · 책장 바로 위) ---------- */
 .rv-sec{margin:0 0 12px}
 .rv-card{position:relative;border-radius:24px;padding:12px 15px 10px;background:linear-gradient(150deg,#EEF5FD 0%,#E2EEFC 48%,#FBF5E8 128%);box-shadow:0 8px 20px rgba(130,105,70,.07);overflow:hidden}
 .rv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -478,11 +478,11 @@ h1,h2,h3,p{margin:0}
     <button type="button" id="modeBtnHighlights" role="tab" aria-selected="false">✨ 핵심 구절</button>
   </div>
 
-  <!-- 랜덤 핵심 구절 — 홈 맨 위(책장 바로 위), 열 때마다 600개 중 진짜 랜덤 -->
-  <section id="rvSec" class="rv-sec hidden" aria-label="랜덤 핵심 구절">
+  <!-- 오늘의 말씀 — 홈 맨 위(책장 바로 위), 열 때마다 전체 650개 중 진짜 랜덤 -->
+  <section id="rvSec" class="rv-sec hidden" aria-label="오늘의 말씀">
     <article class="rv-card" id="rvCard">
       <div class="rv-top">
-        <span class="rv-label"><span class="rv-spark" aria-hidden="true">✦</span>랜덤 핵심 구절</span>
+        <span class="rv-label"><span class="rv-spark" aria-hidden="true">✦</span>오늘의 말씀</span>
         <button type="button" class="rv-shuffle" id="rvShuffle" aria-label="다른 핵심 구절 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.6 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>다른 구절</button>
       </div>
       <button type="button" class="rv-quote-btn" id="rvQuoteBtn" aria-expanded="false" aria-controls="rvQuote">
@@ -519,7 +519,7 @@ h1,h2,h3,p{margin:0}
     <section id="tab-highlights" class="hidden" aria-label="핵심 구절">
       <div class="hl-head">
         <div class="hl-head-top"><h2>✨ 핵심 구절</h2><span class="hl-count" id="hlCount"></span></div>
-        <p class="hl-intro" id="hlIntro">「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회·믿는 이들을 압축한 문단을 권마다 서른 개씩 골라 모두 600개를 모았어요. 제목을 누르면 원문이 펼쳐지고, 공책에 옮겨 적은 구절은 체크해 두세요.</p>
+        <p class="hl-intro" id="hlIntro">「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 고른 핵심 문단 600개에, 2026 가을 장로·책임형제 훈련집회와 추수감사절 집회 말씀 녹음에서 고른 구절 50개를 더해 모두 650개를 모았어요. 제목을 누르면 원문이 펼쳐지고, 공책에 옮겨 적은 구절은 체크해 두세요.</p>
         <div class="bar"><i id="hlBar" style="width:0%"></i></div>
       </div>
       <div id="hlRoot" class="hl-list"></div>
@@ -1360,7 +1360,12 @@ function updateHlProgress(){
   var bar = document.getElementById('hlBar');
   if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
   var intro = document.getElementById('hlIntro');
-  if (intro && total) intro.textContent = '「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 하나님의 경륜·삼일 하나님·생명과 영·그리스도·교회·믿는 이들을 압축한 문단을 권마다 서른 개씩 골라 모두 ' + total + '개를 모았어요. 제목을 누르면 원문이 펼쳐지고, 공책에 옮겨 적은 구절은 체크해 두세요.';
+  if (intro && total) {
+    var recCount = 0;
+    hlAll.forEach(function(h){ if (h.recording) recCount++; });
+    var bookCount = total - recCount;
+    intro.textContent = '「확증과 비평」 1~15호 · 「믿는이들」 별1~별5 본문에서 고른 핵심 문단 ' + bookCount + '개에, 2026 가을 장로·책임형제 훈련집회와 추수감사절 집회 말씀 녹음에서 고른 구절 ' + recCount + '개를 더해 모두 ' + total + '개를 모았어요. 제목을 누르면 원문이 펼쳐지고, 공책에 옮겨 적은 구절은 체크해 두세요.';
+  }
 }
 function hlBadge(no){
   var info = catalogIssueInfo(no);
@@ -1381,11 +1386,17 @@ function hlItemHTML(h){
 function hlBodyHTML(h){
   var d = hlState.done[h.id];
   var isDone = !!(d && d.done);
-  var parts = [esc(hlBadge(Number(h.issue)))];
-  if (h.issueTitle) parts.push(esc(h.issueTitle));
-  if (h.articleTitle) parts.push(dispTitle(h.articleTitle));
-  if (h.author) parts.push(esc(h.author));
-  if (h.day) parts.push('Day ' + esc(h.day));
+  var parts = [];
+  if (h.recording) {
+    if (h.source) parts.push(esc(h.source));
+    if (h.issueTitle) parts.push(esc(h.issueTitle));
+  } else {
+    parts.push(esc(hlBadge(Number(h.issue))));
+    if (h.issueTitle) parts.push(esc(h.issueTitle));
+    if (h.articleTitle) parts.push(dispTitle(h.articleTitle));
+    if (h.author) parts.push(esc(h.author));
+    if (h.day) parts.push('Day ' + esc(h.day));
+  }
   return '<div class="hl-body" id="hlb-' + esc(h.id) + '">'
     + '<blockquote class="hl-quote">' + esc(h.text) + '</blockquote>'
     + '<div class="hl-meta">' + parts.join(' · ') + '</div>'
@@ -1409,7 +1420,8 @@ function toggleHlDone(id){
       date: dateStr(now),
       issue: h.issue,
       topic: h.topic,
-      articleTitle: h.articleTitle
+      articleTitle: h.articleTitle,
+      source: h.source || ''
     };
     saveHlState();
     toast('공책 필사 완료! ✨');
@@ -1480,11 +1492,12 @@ function renderHighlights(){
 }
 
 /* ============================================================
-   랜덤 핵심 구절 카드 — 홈 맨 위 · 책장 바로 위 (600개 중 진짜 랜덤)
+   오늘의 말씀 카드 — 홈 맨 위 · 책장 바로 위 (전체 650개 중 진짜 랜덤)
    ============================================================ */
 var rvCurrent = null;
 
 function rvIssueLabel(h){
+  if (h.recording && h.source) return h.source;
   var info = catalog ? catalogIssueInfo(h.issue) : null;
   if (info && info.series && info.badge) return info.series + ' ' + info.badge;
   if (info && info.badge) return info.badge;
@@ -1721,7 +1734,7 @@ function boot(){
     var b = document.getElementById('retryBoot');
     if (b) b.onclick = function(){ boot(); };
   });
-  // 홈 맨 위 랜덤 핵심 구절 — 열 때마다 Math.random()으로 600개 중 하나를 새로 고른다
+  // 홈 맨 위 오늘의 말씀 — 열 때마다 Math.random()으로 전체 구절 중 하나를 새로 고른다
   catP.then(function(){ return ensureHighlights(); }).then(function(){
     renderRandomVerse(pickRandomVerse(null), false);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ rvMeasureCard(); });
