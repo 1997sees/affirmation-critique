@@ -411,8 +411,11 @@ h1,h2,h3,p{margin:0}
 .rv-quote-btn.rv-swap{animation:rvfade .22s ease}
 @keyframes rvfade{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 .rv-topic{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--sky-ink)}
-.rv-quote{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-family:var(--serif);font-size:14.5px;line-height:1.72;color:#3F372F;letter-spacing:-.004em;word-break:keep-all;overflow-wrap:anywhere}
-.rv-card.open .rv-quote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.rv-quote{display:block;margin-top:4px;font-family:var(--serif);font-size:14.5px;line-height:1.72;color:#3F372F;letter-spacing:-.004em;word-break:keep-all;overflow-wrap:anywhere}
+.rv-quote .rv-para{display:block}
+.rv-quote .rv-para+.rv-para{margin-top:.62em}
+.rv-quote.rv-rest{margin-top:.62em}
+.rv-quote.rv-rest[hidden]{display:none}
 .rv-more{display:none;margin-top:4px;font-family:var(--hand);font-size:11px;color:var(--muted);text-align:right;line-height:1.3}
 .rv-card.can-open .rv-more{display:block}
 .rv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(120,105,85,.16)}
@@ -488,7 +491,8 @@ h1,h2,h3,p{margin:0}
       <button type="button" class="rv-quote-btn" id="rvQuoteBtn" aria-expanded="false" aria-controls="rvQuote">
         <span class="rv-topic" id="rvTopic"></span>
         <span class="rv-quote" id="rvQuote"></span>
-        <span class="rv-more" id="rvMore" aria-hidden="true">더 보기 ▾</span>
+        <span class="rv-quote rv-rest" id="rvQuoteRest" hidden></span>
+        <span class="rv-more" id="rvMore" aria-hidden="true">전체 보기 ▾</span>
       </button>
       <div class="rv-foot">
         <span class="rv-src" id="rvSrc"></span>
@@ -1530,27 +1534,154 @@ function updateRandomVerseVis(){
   var show = (activeMode === 'books') && activeTab !== 'record';
   sec.classList.toggle('hidden', !show);
 }
+/* 오늘의 말씀 카드 문단 나누기
+   - 원문에 문단(줄바꿈)이 있으면: 첫 문단이 짧으면(≤120자) 2문단, 길면 1문단.
+   - 한 덩어리 글이면 문장 종결(. ? !)로 나눠, 앞 문장(또는 앞 1~2문장)이 짧으면(≤60자) 2문단, 길면 1문단.
+   - 1문단은 220자 이하에서 문장 끝에 맞춰 담고, 2문단은 첫 문단 + 둘째 문단(최대 160자, 합 220자 이하)까지 보여 준다.
+   - 원문이 더 남을 때만 '전체 보기 ▾'를 보여 주고, 누르면 나머지 원문 전체가 펼쳐진다. 원문 데이터는 건드리지 않는다. */
+var RV_SHORT_LEAD = 60;
+var RV_FIRST_PARA_SHORT = 120;
+var RV_MERGE_MIN = 20;
+var RV_PARA2_TARGET = 160;
+var RV_MAX_PARA = 220;
+function rvIsHangul(ch){
+  if (!ch) return false;
+  var c = ch.charCodeAt(0);
+  return (c >= 0xAC00 && c <= 0xD7A3) || (c >= 0x3131 && c <= 0x318E);
+}
+function rvParenMask(t){
+  var n = t.length, mask = [], stack = [], pairs = [], i, p, k;
+  for (i = 0; i < n; i++) mask[i] = false;
+  for (i = 0; i < n; i++){
+    if (t.charAt(i) === '(') stack.push(i);
+    else if (t.charAt(i) === ')' && stack.length){ pairs.push([stack.pop(), i]); }
+  }
+  for (p = 0; p < pairs.length; p++) for (k = pairs[p][0]; k <= pairs[p][1]; k++) mask[k] = true;
+  return mask;
+}
+function rvIsAbbrev(t, i){
+  var j = i - 1;
+  if (j < 0) return false;
+  var c = t.charAt(j);
+  if (c >= 'A' && c <= 'Z'){
+    if (j === 0 || ' (.-—\n\t'.indexOf(t.charAt(j-1)) >= 0) return true;
+  }
+  var m = /([A-Za-z]{1,4})\.$/.exec(t.slice(0, i + 1));
+  if (m){
+    var w = m[1].toLowerCase();
+    if (w==='vs'||w==='eg'||w==='ie'||w==='mr'||w==='mrs'||w==='dr'||w==='st'||w==='no'||w==='cf'||w==='p'||w==='pp'||w==='jr'||w==='sr') return true;
+  }
+  return false;
+}
+function rvSentenceEnds(t){
+  var n = t.length, mask = rvParenMask(t), ends = [], i = 0;
+  while (i < n){
+    var c = t.charAt(i);
+    if ((c === '.' || c === '?' || c === '!') && !mask[i]){
+      var k = i;
+      if (c === '.' && i + 1 < n && t.charAt(i+1) === '.'){
+        while (k + 1 < n && t.charAt(k+1) === '.') k++;
+      }
+      var j = k + 1, usedQuote = false;
+      while (j < n){
+        var ch = t.charAt(j);
+        if ('”’」』)]}'.indexOf(ch) >= 0){ usedQuote = true; j++; }
+        else if (ch === "'" || ch === '"'){
+          var restQ = t.slice(j + 1), cnt = 0, q;
+          for (q = 0; q < restQ.length; q++) if (restQ.charAt(q) === ch) cnt++;
+          if (cnt % 2 === 0){ usedQuote = true; j++; } else break;
+        } else break;
+      }
+      var nxt = j < n ? t.charAt(j) : '';
+      var prev = k > 0 ? t.charAt(k-1) : '';
+      var ok = false;
+      if (c === '?' || c === '!'){
+        ok = (nxt === '' || /\s/.test(nxt) || nxt === '“' || nxt === '‘' || nxt === '(' || rvIsHangul(nxt));
+      } else if (rvIsAbbrev(t, k)){
+        ok = false;
+      } else if (nxt === '' || /\s/.test(nxt) || nxt === '“' || nxt === '‘' || nxt === '(' || nxt === "'" || nxt === '"'){
+        ok = true;
+      } else if (nxt >= '0' && nxt <= '9'){
+        ok = false;
+      } else if (rvIsHangul(nxt)){
+        if (usedQuote) ok = !/^(?:고|라고|라는|라니|라고도|이라고|이라|는|은|도|만)(?=[\s,.?!]|$)/.test(t.slice(j, j + 8));
+        else ok = prev !== '' && '다요음임함됨까지'.indexOf(prev) >= 0;
+      } else {
+        ok = false;
+      }
+      if (ok){ ends.push(j); i = j; continue; }
+    }
+    i++;
+  }
+  return ends;
+}
+function rvLayoutText(raw){
+  var text = String(raw || '').replace(/\r/g, '').trim();
+  var paras = text.split(/\n+/).map(function(s){ return s.trim(); }).filter(function(s){ return !!s; });
+  if (paras.length > 1){
+    var pblocks = (paras[0].length <= RV_FIRST_PARA_SHORT) ? paras.slice(0, 2) : [paras[0]];
+    return { blocks: pblocks, rest: paras.slice(pblocks.length).join('\n') };
+  }
+  var ends = rvSentenceEnds(text);
+  var segs = [], st = 0, e;
+  for (e = 0; e < ends.length; e++){
+    var seg = text.slice(st, ends[e]).trim();
+    if (seg) segs.push({ text: seg, end: ends[e] });
+    st = ends[e];
+  }
+  var tail = text.slice(st).trim();
+  if (tail) segs.push({ text: tail, end: text.length });
+  var n = segs.length;
+  if (n <= 1) return { blocks: n ? [segs[0].text] : [], rest: '' };
+  var lead = segs[0].text, leadN = 1;
+  if (lead.length < RV_MERGE_MIN && n > 2 && (lead.length + 1 + segs[1].text.length) <= RV_SHORT_LEAD){
+    lead = lead + ' ' + segs[1].text; leadN = 2;
+  }
+  if (lead.length <= RV_SHORT_LEAD){
+    var cap = Math.min(RV_PARA2_TARGET, RV_MAX_PARA - lead.length);
+    var second = segs[leadN].text;
+    if (second.length <= cap){
+      var idx = leadN + 1;
+      while (idx < n && (second.length + 1 + segs[idx].text.length) <= cap){ second = second + ' ' + segs[idx].text; idx++; }
+      return { blocks: [lead, second], rest: idx < n ? text.slice(segs[idx-1].end).trim() : '' };
+    }
+    return { blocks: [lead], rest: text.slice(segs[leadN-1].end).trim() };
+  }
+  var p1 = segs[0].text, k2 = 1;
+  while (k2 < n && (p1.length + 1 + segs[k2].text.length) <= RV_MAX_PARA){ p1 = p1 + ' ' + segs[k2].text; k2++; }
+  return { blocks: [p1], rest: k2 < n ? text.slice(segs[k2-1].end).trim() : '' };
+}
+function rvFillParas(el, text){
+  el.innerHTML = '';
+  var parts = String(text || '').split(/\n+/), i;
+  for (i = 0; i < parts.length; i++){
+    var t = parts[i].trim();
+    if (!t) continue;
+    var sp = document.createElement('span');
+    sp.className = 'rv-para';
+    sp.textContent = t;
+    el.appendChild(sp);
+  }
+}
+function rvSetExpanded(open){
+  var card = document.getElementById('rvCard');
+  var restEl = document.getElementById('rvQuoteRest');
+  var btn = document.getElementById('rvQuoteBtn');
+  var more = document.getElementById('rvMore');
+  if (!card || !restEl || !btn || !more) return;
+  if (!restEl.textContent.trim()) open = false;
+  card.classList.toggle('open', open);
+  restEl.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  more.textContent = open ? '접기 ▴' : '전체 보기 ▾';
+}
 function rvMeasureCard(){
   var card = document.getElementById('rvCard');
-  var q = document.getElementById('rvQuote');
-  var btn = document.getElementById('rvQuoteBtn');
-  if (!card || !q || !btn || !rvCurrent) return;
-  var wasOpen = card.classList.contains('open');
-  card.classList.remove('open');
-  var collapsed = q.clientHeight;
-  card.classList.add('open');
-  var full = q.clientHeight;
-  card.classList.remove('open');
-  var canOpen = full > collapsed + 2;
-  card.classList.toggle('can-open', canOpen);
-  if (wasOpen && canOpen) {
-    card.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-    document.getElementById('rvMore').textContent = '접기 ▴';
-  } else {
-    btn.setAttribute('aria-expanded', 'false');
-    document.getElementById('rvMore').textContent = '더 보기 ▾';
-  }
+  var restEl = document.getElementById('rvQuoteRest');
+  if (!card || !restEl) return;
+  var hasRest = !!restEl.textContent.trim();
+  card.classList.toggle('can-open', hasRest);
+  if (!hasRest) rvSetExpanded(false);
 }
 function renderRandomVerse(h, animate){
   if (!h) return;
@@ -1558,14 +1689,14 @@ function renderRandomVerse(h, animate){
   var btn = document.getElementById('rvQuoteBtn');
   var srcText = rvSourceText(h);
   rvCurrent = h;
+  var layout = rvLayoutText(h.text || '');
   document.getElementById('rvTopic').textContent = h.topic || '';
-  document.getElementById('rvQuote').textContent = h.text || '';
+  rvFillParas(document.getElementById('rvQuote'), layout.blocks.join('\n'));
+  rvFillParas(document.getElementById('rvQuoteRest'), layout.rest || '');
   var src = document.getElementById('rvSrc');
   src.textContent = srcText;
   src.title = srcText;
-  card.classList.remove('open', 'can-open');
-  btn.setAttribute('aria-expanded', 'false');
-  document.getElementById('rvMore').textContent = '더 보기 ▾';
+  rvSetExpanded(false);
   rvMeasureCard();
   var sec = document.getElementById('rvSec');
   sec.classList.remove('hidden');
@@ -1587,9 +1718,7 @@ function shuffleRandomVerse(){
 function toggleRandomVerseExpanded(){
   var card = document.getElementById('rvCard');
   if (!card.classList.contains('can-open')) return;
-  var open = card.classList.toggle('open');
-  document.getElementById('rvQuoteBtn').setAttribute('aria-expanded', String(open));
-  document.getElementById('rvMore').textContent = open ? '접기 ▴' : '더 보기 ▾';
+  rvSetExpanded(!card.classList.contains('open'));
 }
 function openRandomVerseInHighlights(){
   var h = rvCurrent;
